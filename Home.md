@@ -4,5 +4,5 @@ Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapp
 
 ## About
 ## Installation
-## [AWS via StarCluster](StarCluster)
+## [AWS via StarCluster](wiki/StarCluster)
 
