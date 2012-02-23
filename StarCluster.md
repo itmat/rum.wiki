@@ -1,18 +1,12 @@
-#Running RUM on AWS Using Starcluster#
+# RUM on AWS Using Starcluster#
 
 ## 1. Install Starcluster ##
 
-You need to install [Starcluster](http://web.mit.edu/stardev/cluster/) on your local machine.  You can download it at [http://web.mit.edu/stardev/cluster/downloads.html], though for the most part it's easier to use the [PyPI installation instructions](http://web.mit.edu/stardev/cluster/docs/0.92rc1/installation.html) to obtain and install the software package.
+You need to install [Starcluster](http://web.mit.edu/stardev/cluster/) on your local machine.  Please follow the directions from their [installation guide](http://web.mit.edu/star/cluster/docs/latest/installation.html) to install StarCluster on your workstation.
 
-```
-$ sudo easy_install StarCluster
-```
+## 2. Set Up StarCluster ##
 
-(You can also install it without root privs; then it will be placed in your ~/.local directory)
-
-## 2. Set Up Configuration File ##
-
-You'll need a Starcluster configuration file, for which the `starcluster.cfg.tpl` in this directory acts as a template.  You need to edit it, and fill in the appropriate AWS keys and IDs and whatnot, and also point the `clusterkey` to an appropriate `.pem` file.  Decide how many virtual boxes you want to spin up, and how big they should be, etc.  Amazon has a limit of 20 on-demand or reserved instances (Starcluster says it can handle spot instances, but that the functionality is in beta.)
+Follow the [StarCluster Quick Tutorial](http://web.mit.edu/star/cluster/docs/latest/quickstart.html) to start your first cluster. Please note that _you will need to enable experimental features_ to use the `get` and `put` StarCluster commands.
 
 ## 3. Make a Work Volume ##
 
