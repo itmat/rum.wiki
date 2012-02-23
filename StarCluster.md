@@ -8,6 +8,9 @@ You need to install [Starcluster](http://web.mit.edu/stardev/cluster/) on your l
 
 Follow the [StarCluster Quick Tutorial](http://web.mit.edu/star/cluster/docs/latest/quickstart.html) to start your first cluster. Please note that _you will need to enable experimental features_ to use the `get` and `put` StarCluster commands.
 
+    # in the global options, set to experimental to "True"
+    ENABLE_EXPERIMENTAL=True
+
 ## 3. Make a Work Volume ##
 
 You can use starcluster to make a volume if you like, but it's likely easier to instantiate the snapshot we've made.  It contains RUMrunner, its associated programs, and all the 17 sets of indices and genomes listed on <http://cbil.upenn.edu/RUM/userguide.php>.  Log into AWS and go to the Volumes section under the EC2 tab.  Click "Create Volume" and select snapshot snap-a2b9ffcc.  It should be made at least 150GB large, more if you plan to write your results there and you're doing a lot of reads (if there will be a lot of interim files, etc).  Fill the ID of that volume in your `starcluster.cfg` file under the `[volume RUMrum]` section.  Be sure you create the volume in the same region that you're making the cluster.
