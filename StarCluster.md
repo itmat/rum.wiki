@@ -21,7 +21,12 @@ First make sure that boto is installed.
 sudo easy_install boto
 ```
 
-Then use the following script to create a new EBS volume from the public RUM snapshot. Pay particular attention to the *availability zone* to make sure it matches StarCluster's configured zone.
+Then use the following script to create a new EBS volume from the public RUM snapshot. Pay particular attention to the *availability zone* to make sure it matches StarCluster's configured zone. The script also assumes that you have exported your AWS credentials to your shell:
+
+```
+export AWS_ACCESS_KEY_ID=XXXXXXXXXXXXX
+export AWS_SECRET_ACCESS_KEY=XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+```
 
 ```python
 #!/usr/bin/env python
