@@ -28,6 +28,8 @@ export AWS_ACCESS_KEY_ID=XXXXXXXXXXXXX
 export AWS_SECRET_ACCESS_KEY=XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ```
 
+The script is located as a [gist on github](https://gist.github.com/1893543), but contents are shown below:
+
 ```python
 #!/usr/bin/env python
 import boto
@@ -50,10 +52,10 @@ python createrumebs.py
 ```
 
 *ALTERNATIVE METHOD*
-If you have EC2 Tools installed, you can use that to create the volume.
+If you have EC2 Tools installed, you can use that to create the volume. Again, please pay attention to the region you will be requesting in the StarCluster config.
 
 ```
-$ ec2-create-volume --private-key pk-XXXX.pem --cert cert-XXXX.pem --region us-east-1d --snapshot snap-aec239d5 --size 100
+$ ec2-create-volume --private-key pk-XXXX.pem --cert cert-XXXX.pem --region us-east-1a --snapshot snap-aec239d5 --size 100
 ```
 
 Either the python script or ec2-tools will spit out a volume identifier, which you must now add to the StarCluster configuration file.
@@ -97,8 +99,11 @@ volume_id = vol-a123bcd6
 mount_path = /ngsdata
 ```
 
-Last but not least, add all of the volumes to your cluster definition:
+Last but not least, add all of the volumes to your cluster definition. In the following, we created a cluster template named `rum-small`:
+
 ```
+[cluster rum-small]
+# other cluster options ...
 VOLUMES = ngstools, rumresults, ngsdata
 ```
 
