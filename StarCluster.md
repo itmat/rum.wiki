@@ -56,15 +56,15 @@ device = /dev/sdf
 Next, we create *and format* the volumes for storing input reads and results. RUM needs lots of scratch space. It is recommended that you allow for 1TB of space per Illumina flowcell analysis. We will use StarCluster for this task:
 
 ```
-starcluster createvolume --name=ngsdata 1024 us-east-1d
-starcluster createvolume --name=rumresults 1024 us-east-1d
+starcluster createvolume --name=ngsdata 1024 us-east-1a
+starcluster createvolume --name=rumresults 1024 us-east-1a
 ```
 
 *NOTE:* the `--name` option is for tagging the volume on AWS. If you are booting multiple clusters, it is good practice to prefix that name with the cluster's ID. E.g. if I have two clusters called "rum" and "physics", then the above would be changed to:
 
 ```
-starcluster createvolume --name=rum-ngsdata 1024 us-east-1d
-starcluster createvolume --name=rum-rumresults 1024 us-east-1d
+starcluster createvolume --name=rum-ngsdata 1024 us-east-1a
+starcluster createvolume --name=rum-rumresults 1024 us-east-1a
 ```
 
 Now add those volumes to your configuration:
