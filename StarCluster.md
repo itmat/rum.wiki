@@ -23,7 +23,7 @@ sudo easy_install boto
 
 Then use the following script to create a new EBS volume from the public RUM snapshot. Pay particular attention to the *availability zone* to make sure it matches StarCluster's configured zone.
 
-<script src="https://gist.github.com/1893543.js?file=createrumebs.py"></script>
+<script src="https://gist.github.com/1893543.js"> </script>
 
 Save this script to your filesystem and run it:
 
