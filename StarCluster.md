@@ -23,7 +23,20 @@ sudo easy_install boto
 
 Then use the following script to create a new EBS volume from the public RUM snapshot. Pay particular attention to the *availability zone* to make sure it matches StarCluster's configured zone.
 
-<script src="https://gist.github.com/1893543.js"> </script>
+```python
+#!/usr/bin/env python
+import boto
+from os import environ
+
+conn = boto.connect_ec2(environ["AWS_ACCESS_KEY_ID"],environ["AWS_SECRET_ACCESS_KEY"])
+size = 100
+#adjust to the same zone as StarCluster config
+zone = "us-east-1a"
+# Description: RUMv1.09, BWAv0.6.1, Bowtie2b5, Bowtie0.12.7, GATK1.4, samtools0.1.18
+snapshot = "snap-aec239d5"
+v = conn.create_volume(size,zone,snapshot)
+print v
+```
 
 Save this script to your filesystem and run it:
 
