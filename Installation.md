@@ -1,6 +1,8 @@
 RUM User Guide
 =============
 
+ <img style="float:right" src="http://www.cbil.upenn.edu/RUM/RUMPC2_small2.gif" class="float: right"></img>
+
 RUM is an alignment, junction calling, and feature quantification
 pipeline specifically designed for Illumina RNA-Seq data.
 
@@ -9,6 +11,7 @@ pipeline specifically designed for Illumina RNA-Seq data.
 *RUM also has a strand specific mode.*
       
 *RUM is highly configurable, however it does not require fussing over options, the defaults generally give good results.*
+
 
 Publication
 -----------
