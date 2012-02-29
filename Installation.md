@@ -6,7 +6,7 @@ RUM Installation Guide
 System Requirements
 -------------------
 
-RUM should work anywhere you have Unix and Perl and can get the blat, bowtie and mdust binaries to execute, however we haven't tested it on every platform. The installation section below has installer scripts for the systems we have tested.
+RUM should work anywhere you have Unix and Perl and can get the blat, bowtie and mdust binaries to execute, however we haven't tested it on every platform. There is a self-install script, described below, for the systems we have tested.
 
 Unless you have a relatively small genome, then you'll probably need a 64 bit machine. Definitely for the human or mouse genome this will be necessary. For a lane of 20 million 100 bp reads, paired-end, expect to use about 100-200 Gb disk space.
 
@@ -32,23 +32,23 @@ Indexes
 
 Once you have RUM installed you can use the `rum_indexes` tool to list, install, and remove indexes. Please run `rum_indexes -h` to learn how to use it. At the moment the following indexes are available:
 
-* Homo sapiens  (build hg19) (human)
-* Homo sapiens  (build hg18) (human)
-* Pan troglodytes (build panTro2) (chimpanzee)
-* Pongo pygmaeus abelii (build ponAbe2) (orangutan)
-* Macaca mulatta (build rheMac2) (rhesus monkey)
-* Mus musculus (build mm9) (mouse)
-* Rattus norvegicus (build m4) (rat)
-* Danio rerio (build danRef7) (zebrafish)
-* Caenorhabditis elegans (build c36) (nematode worm)
-* Drosophila melanogaster (build dm3) (fruit fly)
-* Anopheles gambiae (build anoGam1) (mosquito)
-* Plasmodium falciparum (build 06-2010) (malaria parasite)
-* Saccharomyces cerevisiae (build sacCer3) (yeast)
-* Sus scrofa (build susScr2) (pig)
-* Canis lupus familiaris (build canFam2) (dog)
-* Gallus gallus (build galGal3) (chicken)
-* Arabidopsis thaliana (build TAIR10) (arabidopsis plant) 
+1. *Homo sapiens* (build hg19) (**human**)
+2. *Homo sapiens* (build hg18) (**human**)
+3. *Mus musculus* (build mm9) (**mouse**)
+4. *Danio rerio* (build danRer7) (**zebrafish**)
+5. *Drosophila melanogaster* (build dm3) (**fruit fly**)
+6. *Anopheles gambiae* (build anoGam1) (**mosquito**)
+7. *Caenorhabditis elegans* (build c36) (**nematode worm**)
+8. *Saccharomyces cerevisiae* (build sacCer3) (**yeast**)
+9. *Rattus norvegicus* (build m4) (**rat**)
+10. *Sus scrofa* (build susScr2) (**pig**)
+11. *Canis lupus familiaris* (build canFam2) (**dog**)
+12. *Pan troglodytes* (build panTro2) (**chimpanzee**)
+13. *Pongo pygmaeus abelii* (build ponAbe2) (**orangutan**)
+14. *Macaca mulatta* (build rheMac2) (**rhesus monkey**)
+15. *Gallus gallus* (build galGal3) (**chicken**)
+16. *Plasmodium falciparum* (build 06-2010) (**malaria parasite**)
+17. *Arabidopsis thaliana* (build TAIR10) (**arabadopsis**)
 
 We will be expanding this list regularly. If you require a different organism, instructions are given below to build your own custom indexes. Or write us, we may be able to provide it.
 
