@@ -95,4 +95,8 @@ Check out a 64 bit machine with Linux, we have done most of our testing on Fedor
 
 RUM should work anywhere you have Unix and Perl and can get the blat, bowtie and mdust binaries to execute. You will probably need to run under the bash shell. On other systems you can use either the Linux or Mac installers and just replace those three binaries with ones that execute on your system (the mdust source is available here). Note: we haven't tested it on every platform.
 
-TODO: Add notes about supported platforms, running RUM, output files, indexes, contact, and credits.
+
+Running Rum
+===========
+
+Please see the full user guide at http://www.cbil.upenn.edu/RUM/userguide.php.
