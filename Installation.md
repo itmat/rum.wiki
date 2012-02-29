@@ -80,23 +80,14 @@ Platform-Specific Notes
 
 
 ### 64-bit Linux
-<img src="http://www.cbil.upenn.edu/RUM/linux_icon.jpg" style="float: left"></img>
 
 Make sure wget and gunzip are installed. You should be able to install either with the `rum_install` or by cloning the git repository.
 
-<br clear="all"/>
-
 ### Mac OS X 10.5 and greater
-<img src="http://www.cbil.upenn.edu/RUM/leopard_icon.jpg" style="float: left"></img>
 
 You should be able to install either with the `rum_install` or by cloning the git repository.
 
-<br clear="all"/>
-
-
-
 ### The Amazon Cloud
-<img src="http://www.cbil.upenn.edu/RUM/rumaws_icon.jpg" style="float: left"></img>
 
 Check out a 64 bit machine with Linux, we have done most of our testing on Fedora (which you can find via the classic launch wizard under "community aims"). Check out a powerful machine, preferrably a High-Memory Quadruple Extra Large (m2.4xlarge 8 cores, 68.4 GB RAM). We recommend doing it as a spot request, with a max bid at least as high as the full instance price. You save a lot of money that way, with just a small risk of losing the machine before it finishes. We usually maintain machines for months like this (however, even if the machine is lost, the disk is not lost). Make sure wget and gunzip are installed. Attach a 1GB Volume to the machine and use the follownig script: http://itmat.rum.s3.amazonaws.com/rum_install_linux64.pl You simply run that script with one argument, the directory where RUM is to be installed. Install it to the 1GB attached volume, the default volume will probably be too small.
 
