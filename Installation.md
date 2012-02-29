@@ -1,30 +1,7 @@
-RUM User Guide
-=============
+RUM Installation Guide
+======================
 
  <img style="float:right" src="http://www.cbil.upenn.edu/RUM/RUMPC2_small2.gif" class="float: right"></img>
-
-RUM is an alignment, junction calling, and feature quantification
-pipeline specifically designed for Illumina RNA-Seq data.
-
-*RUM can also be used effectively for DNA sequencing (e.g. ChIP-Seq) and microarray probe mapping.*
-  
-*RUM also has a strand specific mode.*
-      
-*RUM is highly configurable, however it does not require fussing over options, the defaults generally give good results.*
-
-
-Publication
------------
-
-[Comparative Analysis of RNA-Seq Alignment Algorithms and the RNA-Seq
-Unified Mapper (RUM)](http://www.ncbi.nlm.nih.gov/pubmed/21775302?dopt=Abstract) Gregory R. Grant, Michael H. Farkas, Angel
-Pizarro, Nicholas Lahens, Jonathan Schug, Brian Brunk, Christian
-J. Stoeckert Jr, John B. Hogenesch and Eric A. Pierce.
-
-Restrictions
-------------
-
-RUM is freely available to academics and non-profit organizations. However since RUM uses BLAT, users from industry must first obtain a licence for BLAT from the Kent Informatics Website.
 
 System Requirements
 -------------------
@@ -95,8 +72,13 @@ Check out a 64 bit machine with Linux, we have done most of our testing on Fedor
 
 RUM should work anywhere you have Unix and Perl and can get the blat, bowtie and mdust binaries to execute. You will probably need to run under the bash shell. On other systems you can use either the Linux or Mac installers and just replace those three binaries with ones that execute on your system (the mdust source is available here). Note: we haven't tested it on every platform.
 
-
 Running Rum
 ===========
 
 Please see the full user guide at http://www.cbil.upenn.edu/RUM/userguide.php.
+
+Restrictions
+============
+
+RUM is freely available to academics and non-profit organizations. However since RUM uses BLAT, users from industry must first obtain a licence for BLAT from the Kent Informatics Website.
+
