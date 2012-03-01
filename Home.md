@@ -3,6 +3,6 @@
 Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapper (RUM). 
 
 ## About
-## Installation
+## [Installation](wiki/Installation)
 ## [AWS via StarCluster](wiki/StarCluster)
 
