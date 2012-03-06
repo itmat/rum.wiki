@@ -84,10 +84,10 @@ $log->info("Read $count lines from $in_filename") if $log->is_info;
 
 The `get_logger` method could check to see of Log::Log4perl is installed. If so, it would simply delegate to Log::Log4perl and return one of its loggers. This way, if a user has Log::Log4perl installed, they can control the behaviour of the logging through a LOG::Log4perl configuration file. If they don't have it installed, `get_logger` would return a `RUM::Logger` object that provides the following functions:
 
-* $log->level(LEVEL) - Set the log level
-* $log->is_debug() - Return true if debug-level logging is on
+* `$log->level(LEVEL)` - Set the log level
+* `$log->is_debug()` - Return true if debug-level logging is on
 * ... repeated for all the other levels
-* $log->debug(MESSAGE) - Log the message if debug-level logging is on
+* `$log->debug(MESSAGE)` - Log the message if debug-level logging is on
 * ... repeated for all the other levels
 
 Installation
@@ -106,10 +106,12 @@ The only issue here is that most of the RUM scripts accept long options prefixed
 
 I would propose that we move towards this style but remain backwards-compatible for now. For example, 
 
+    ```perl
     GetOptions("max-chunk-size|maxchunksize|c=s" => \(my $max_chunk_size),
                "ram|r=s"                         => \(my $ram),
                "separate|s")                     => \(my $separate));
-               
+    ```
+    
 Then users would be able to call `sort_RUM_by_location.pl` in several ways. The current options would still work:
 
     sort_RUM_by_location.pl -maxchunksize 100000 -ram 6 -separate <FILES>
