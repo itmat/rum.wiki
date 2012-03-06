@@ -65,23 +65,23 @@ We could easily control this using Log4perl; its configuration file handles thes
 
 We can initially write a logging library that mimics Log::Log4perl but supports only a very small subset of its features. For example, the library could be used as follows:
 
-    use RUM::Logger;
-    use Getopt::Long;
-    
-    my $log = RUM::Logger->get_logger(__PACKAGE__);
-    
-    GetOptions("verbose|v" => \(my $verbose),
-                 "debug|d" => \(my $debug));
-    
-    $log->level($INFO) if $verbose;
-    $log->level($DEBUG) if $debug;
+```perl
+use RUM::Logger;
+use Getopt::Long;
 
-    ...
-    
-    $log->info("Read $count lines from $in_filename") if $log->is_info;
+my $log = RUM::Logger->get_logger(__PACKAGE__);
 
-    $log->debug("Got line $line") if $log->is_debug;
-    
+GetOptions("verbose|v" => \(my $verbose),
+             "debug|d" => \(my $debug));
+
+$log->level($INFO) if $verbose;
+$log->level($DEBUG) if $debug;
+ ...
+
+$log->info("Read $count lines from $in_filename") if $log->is_info;
+ $log->debug("Got line $line") if $log->is_debug;
+```
+
 The `get_logger` method could check to see of Log::Log4perl is installed. If so, it would simply delegate to Log::Log4perl and return one of its loggers. This way, if a user has Log::Log4perl installed, they can control the behaviour of the logging through a LOG::Log4perl configuration file. If they don't have it installed, `get_logger` would return a `RUM::Logger` object that provides the following functions:
 
 * $log->level(LEVEL) - Set the log level
