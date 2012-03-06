@@ -189,7 +189,7 @@ In general, I think it would be good for RUM_runner.pl to build up a data struct
 
 Having RUM_runner.pl build up a model of the task dependency tree has many other advantages that may not be obvious.
 
-* If we make sure that it's easy to clean up after a failure, we should be able to easily recover from a failed state. For example, if RUM_runner.pl uses make or qmake to run the tasks, we should just be able to kill any running tasks and run make again to build any unsatisfied dependencies.
+* We should be able to easily recover from a failed state. For example, if RUM_runner.pl uses make or qmake to run the tasks, we should just be able to kill any running tasks and run make again to build any unsatisfied dependencies.
 
 * We could build a report in real-time that shows the user the status of a running job.
 
