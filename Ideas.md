@@ -10,8 +10,6 @@ Logging
 
 It would be great if we could make the components of RUM a little more consistent about logging. I think it can be difficult for users to know where to look to determine the status of their jobs. We may want to consider using a logging library like Log::Log4perl in order to encourage consistent logging practices, but at the very least, we can implement a simple common logging module and gradually change all of the scripts to use it. We can even start with a simple implementation of a logging module that delegates to Log4perl if Log4perl is installed, otherwise prints the log messages without delegating. 
 
-Here are some goals I have for RUM logging:
-
 ### Log Levels
 
 The logging module should provide multiple logging levels for different levels of severity. There is a pretty clear precedent for this in the major logging utilities used by several programming languages. For example, logging libraries for Ruby, Python, Java, and Perl all differentiate between *FATAL*, *ERROR*, *WARN*, *INFO*, and *DEBUG* level messages or similar concepts:
@@ -99,9 +97,7 @@ Command-Line Options
 
 There is a significant amount of code in RUM that deals with parsing command-line options. Getopt::Long is a standard library that handles this. It has been around for a long time and is well-vetted. We can migrate all of the scripts to use Getopt::Long to parse command-line options, and probably not change the behavior of the scripts. This would be a fairly straightforward and easy task.
 
-The only issue here is that most of the RUM scripts accept long options prefixed with a single dash, using underscores as word separators, for example `-preserve_names` rather than `--preserve-names`. While this is certainly valid, I would say that it's not the convention that most Linux command-line tools follow. I would recommend that we try to adhere to [GNU conventions](http://www.faqs.org/docs/artu/ch10s05.html) for command-line options when possible. In general I think this means we should use options prefixed by two dashes with words separated by a single dash, and use short single-character options for very common options. For
-
-I would propose that we move towards this style but remain backwards-compatible for now. For example, we could set up the options for `merge_sorted_RUM_files.pl` as follows:
+The only issue here is that most of the RUM scripts accept long options prefixed with a single dash, using underscores as word separators, for example `-preserve_names` rather than `--preserve-names`. While this is certainly valid, I would say that it's not the convention that most Linux command-line tools follow. I would recommend that we try to adhere to [GNU conventions](http://www.faqs.org/docs/artu/ch10s05.html) for command-line options when possible. In general I think this means we should use options prefixed by two dashes with words separated by a single dash, and use short single-character options for very common options. I would propose that we move towards this style but remain backwards-compatible for now. For example, we could set up the options for `merge_sorted_RUM_files.pl` as follows:
 
 ```perl
 GetOptions("chunk_ids_file|chunk-ids-file|n=s" => \(my $chunk_ids_file));
@@ -187,19 +183,9 @@ Parsing these named arguments will require very little code using Getopt::Long.
 Subtask Management
 ------------------
 
-Easy Changes
-------------
-
-There are several places where we kick off a task using `system` and do not check the exit status. This is always a little risky; we should probably always check the exit status of any call we make to `system` or any commands we run in backticks.
-
-I think there are also still a few places where we kick off jobs in the background using a call to `system`. We should always keep track of the child process IDs that we spawn, so we can `wait` for them and avoid creating zombie processes. This would allow us to make sure that a KILL signal sent to one process causes all of its subprocesses to terminate also.
-
-Bigger Changes
---------------
-
 Currently the main "pipeline" of RUM is encapsulated in a shell scripts: pipeline_template.sh. RUM\_runner.pl reads that file in, makes some pattern substitutions in it, and executes it. This shell script contains many commands, and it's a little difficult for the master process to keep track of the status of the child processes.
 
-In general, I think it would be good for RUM_runner.pl to build up a data structure that models the various tasks that need to be run and the dependencies between the tasks. Then we could either have `RUM_runner.pl` run the tasks itself or export a Makefile or some other set of instructions for `make`, `qmake`, or some workflow service. 
+In general, I think it would be good for RUM_runner.pl to build up a data structure that models the various tasks that need to be run and the dependencies between the tasks. Then we could have `RUM_runner.pl` either run the tasks itself, export a Makefile to be used with make or qmake, or produce some set of instructions for another workflow service.
 
 Having RUM_runner.pl build up a model of the task dependency tree has many other advantages that may not be obvious.
 
