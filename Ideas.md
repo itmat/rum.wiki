@@ -106,11 +106,11 @@ The only issue here is that most of the RUM scripts accept long options prefixed
 
 I would propose that we move towards this style but remain backwards-compatible for now. For example, 
 
-    ```perl
-    GetOptions("max-chunk-size|maxchunksize|c=s" => \(my $max_chunk_size),
-               "ram|r=s"                         => \(my $ram),
-               "separate|s")                     => \(my $separate));
-    ```
+```perl
+GetOptions("max-chunk-size|maxchunksize|c=s" => \(my $max_chunk_size),
+           "ram|r=s"                         => \(my $ram),
+           "separate|s")                     => \(my $separate));
+```
     
 Then users would be able to call `sort_RUM_by_location.pl` in several ways. The current options would still work:
 
