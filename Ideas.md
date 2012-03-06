@@ -1,26 +1,27 @@
-Here are some ideas for future enhancements of RUM.
-
-Goals
-=====
+Here are some ideas that I think we should consider implementing for RUM. In general these ideas would move us towards the following goals:
 
 * More consistent logging
-* Better ability to recover from failures
 * Ability to install from CPAN
 * More conventional command-line options
-* Enable more efficient job scheduling
+* Improved subtask modeling
 
 Logging
 -------
 
-It would be great if we could make the components of RUM a little more consistent about logging. I think it can be difficult for users to know where to look to determine the status of their jobs. We may want to consider using a logging library log Log::Log4perl in order to encourage consistent logging practices, but at the very least, we can implement a simple common logging module and gradually change all of the scripts to use it. We can even start with a simple implementation of a logging module that delegates to Log4perl if Log4perl is installed, otherwise prints the log messages without delegating. 
+It would be great if we could make the components of RUM a little more consistent about logging. I think it can be difficult for users to know where to look to determine the status of their jobs. We may want to consider using a logging library like Log::Log4perl in order to encourage consistent logging practices, but at the very least, we can implement a simple common logging module and gradually change all of the scripts to use it. We can even start with a simple implementation of a logging module that delegates to Log4perl if Log4perl is installed, otherwise prints the log messages without delegating. 
 
 Here are some goals I have for RUM logging:
 
 ### Log Levels
 
-The logging module should provide multiple logging levels for different levels of severity. There is a pretty clear precedent for this in the major logging utilities used by several programming languages. For example, logging libraries for Ruby, Python, Java, and Perl all differentiate between *FATAL*, *ERROR*, *WARN*, *INFO*, and *DEBUG* level messages:
+The logging module should provide multiple logging levels for different levels of severity. There is a pretty clear precedent for this in the major logging utilities used by several programming languages. For example, logging libraries for Ruby, Python, Java, and Perl all differentiate between *FATAL*, *ERROR*, *WARN*, *INFO*, and *DEBUG* level messages or similar concepts:
 
-* **FATAL** - Conditions that cause a script to fail, for example the inability to read from an input file or write to an output file.
+* **FATAL** - Conditions that cause a script to fail:
+
+    * Inability to read from an input file or write to an output file.
+    
+    * Data that is corrupt in a way that prevents the script from
+      moving forward.
 
 * **ERROR** - Conditions that should not occur and may indicate a
     serious problem, but are not presently stopping RUM. For example:
@@ -29,8 +30,8 @@ The logging module should provide multiple logging levels for different levels o
   
     * Badly formatted data on a line of input.
   
-* **WARN** - Conditions that may result in some output data being
-    erroneous. For example:
+* **WARN** - Conditions that may or may not indicate a serious
+    problem.
     
     * Inconsistant data, e.g. a start position that's greater than an
       end position.
@@ -49,11 +50,7 @@ The logging module should provide multiple logging levels for different levels o
 * **DEBUG** - Low-level messages useful for debugging, but which a
     user would not generally want to see.
 
-A RUM script should call a logging function and give it a message and a level. The logging module can then route the message appropriately.
-
-### Controlling Output Levels
-
-RUM should allow a user to control how much logging output is produced, both to stdout and to the log files. We could allow this by having a consistent set of command line options, or by having a configuration file. For example, we could say that by default all programs print  *FATAL*, *ERROR*, and *WARN* messages to their log file. A `-v` option would cause them to print *INFO*-level messages as well, and a `-d` option would cause them to produce *DEBUG* output.
+A RUM script should call a logging function and give it a message and a level. The logging module can then route the message appropriately. For example, we may want to send *INFO* messages to the screen, save all messages of level *INFO* and above to a log file, and email the user upon any *FATAL* messages.
 
 ### Controlling Output Location
 
@@ -183,28 +180,36 @@ While this is certainly a bit more verbose, I think it's more self-documenting, 
 
     Please provide a config file with the --config argument.
 
+Also, separating the forward and reverse read filename arguments will allow the shell to expand the filenames.
+
 Parsing these named arguments will require very little code using Getopt::Long.
 
-Job Scheduling
+Subtask Management
+------------------
+
+Easy Changes
+------------
+
+There are several places where we kick off a task using `system` and do not check the exit status. This is always a little risky; we should probably always check the exit status of any call we make to `system` or any commands we run in backticks.
+
+I think there are also still a few places where we kick off jobs in the background using a call to `system`. We should always keep track of the child process IDs that we spawn, so we can `wait` for them and avoid creating zombie processes. This would allow us to make sure that a KILL signal sent to one process causes all of its subprocesses to terminate also.
+
+Bigger Changes
 --------------
 
-There are several places where we kick off a task using `system`, and does not check the exit status. This is always a little risky; we should probably always check the exit status of any call we make to `system` or any commands we run in backticks.
+Currently the main "pipeline" of RUM is encapsulated in a shell scripts: pipeline_template.sh. RUM\_runner.pl reads that file in, makes some pattern substitutions in it, and executes it. This shell script contains many commands, and it's a little difficult for the master process to keep track of the status of the child processes.
 
-There are also a few places where we kick off jobs in the background using a call to `system`. We should always keep track of the child process IDs that we spawn, so we can `wait` for them and avoid creating zombie processes. This would allow us to make sure that a KILL signal sent to one process causes all of its subprocesses to terminate also.
+In general, I think it would be good for RUM_runner.pl to build up a data structure that models the various tasks that need to be run and the dependencies between the tasks. Then we could either have `RUM_runner.pl` run the tasks itself or export a Makefile or some other set of instructions for `make`, `qmake`, or some workflow service. 
 
-Currently the main "pipeline" of RUM is encapsulated in a shell scripts: pipeline_template.sh. RUM\_runner.pl reads that file in, makes some pattern substitutions in it, and executes it. This shell script contains many commands, and it's a little difficult for the master process to keep track of the status of the child processes. If we had RUM\_runner.pl or some module execute all the steps in the pipeline explicitly, we could keep track of all the child process ids and generally keep better track of the status of the child processes.
+Having RUM_runner.pl build up a model of the task dependency tree has many other advantages that may not be obvious.
 
-Grid Engine Features
---------------------
+* If we make sure that it's easy to clean up after a failure, we should be able to easily recover from a failed state. For example, if RUM_runner.pl uses make or qmake to run the tasks, we should just be able to kill any running tasks and run make again to build any unsatisfied dependencies.
 
-I'm not very familiar with GridEngine, but it provides some features that we don't seem to be using that might help us organize the list of tasks that RUM runs. Here is a list of some features I've seen.
+* We could build a report in real-time that shows the user the status of a running job.
 
-We may want to consider using qsub's `-hold_jid` option to schedule jobs that can't be run until another job has finished. If we did this, then rather than submitting a single monolithic shell script to the grid engine, we could submit a chain of individual jobs, each one depending on the one before it. I'm not sure if this has any real advantages
+* We could generate a web page that shows the user the "plan" for the job and the current status.
 
-We should consider using qsub's `-t` option, which schedules an "array" of similar tasks. 
+* We could theoretically add support for other types of clusters. For example, we could export a Makefile that accesses workers through ssh rather than through Grid Engine tools.
 
-It might be good to make sure that each script has access to some information about its task name and possible job id. This would allow the logging module to include those values in all log messages that the script produces.
-
-GridEngine sets some environment variables in the environment of the tasks that it runs. For example, JOB\_ID contains the numeric job id, and SGE\_TASK\_ID contains the task id for a job that's part of an array. We can use these variables from within the RUM Perl scripts in order to identify the job in log messages. We may want to make our new common logging module automatically include these values in log messages.
-
+* The main RUM_runner script would be much easier to test. We could have one set of tests that simply assert that given a set of options, it generates the correct model; and another set of tests that exercises the ability to export a model to various formats: Makefile, q-Makefile, BPEL, etc...
 
