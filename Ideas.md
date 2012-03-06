@@ -102,28 +102,89 @@ Command-Line Options
 
 There is a significant amount of code in RUM that deals with parsing command-line options. Getopt::Long is a standard library that handles this. It has been around for a long time and is well-vetted. We can migrate all of the scripts to use Getopt::Long to parse command-line options, and probably not change the behavior of the scripts. This would be a fairly straightforward and easy task.
 
-The only issue here is that most of the RUM scripts accept long options prefixed with a single dash, using underscores as word separators, for example `-preserve_names` rather than `--preserve-names`. While this is certainly valid, I would say that it's not the convention that most Linux command-line tools follow. Requiring long options to be prefixed with two dashes allows users to bundle together short options without ambiguity. For example, `grep -ni foo *` is the same as `grep --line-number --ignore-case foo *`. `-n` is synonomous with `--line-number` and `-i` is synonomous with `--ignore-case`. Grep allows users to bundle together short (single-character) options after a single dash. This style fairly common among standard Linux command-line tools.
+The only issue here is that most of the RUM scripts accept long options prefixed with a single dash, using underscores as word separators, for example `-preserve_names` rather than `--preserve-names`. While this is certainly valid, I would say that it's not the convention that most Linux command-line tools follow. I would recommend that we try to adhere to [GNU conventions](http://www.faqs.org/docs/artu/ch10s05.html) for command-line options when possible. In general I think this means we should use options prefixed by two dashes with words separated by a single dash, and use short single-character options for very common options. For
 
-I would propose that we move towards this style but remain backwards-compatible for now. For example, 
+I would propose that we move towards this style but remain backwards-compatible for now. For example, we could set up the options for `merge_sorted_RUM_files.pl` as follows:
 
 ```perl
-GetOptions("max-chunk-size|maxchunksize|c=s" => \(my $max_chunk_size),
-           "ram|r=s"                         => \(my $ram),
-           "separate|s")                     => \(my $separate));
+GetOptions("chunk_ids_file|chunk-ids-file|n=s" => \(my $chunk_ids_file));
 ```
+
+Then users would be able to call `merge_sorted_RUM_files.pl` using the current option style:
+
+    merge_sorted_RUM_files.pl -chunk_ids_file chunks <FILES>
+
+as well as the GNU style:
+
+    sort_RUM_by_location.pl --chunk-ids-file chunks <FILES>
+
+
+### Prefer Named Parameters over Positional Arguments
+
+Currently some of the RUM scripts require several positional arguments on the command line, some of which are input files, some output files, and some options to control the execution of the program. I think that for any given script, if it uses positional arguments, those arguments should all be of the same type, e.g. they should all be input files, or all be tasks to run. We should not support a mixture of input files and output files as positional arguments, because that makes it very easy for a user to specify the files in the wrong order and unintentonally destroy their input files.
+
+For example, `sort_RUM_by_location.pl` is called with the input file first, followed by the output file:
+
+    sort_RUM_by_location.pl RUM_Unique.1 RUM_Unique.1.sorted
     
-Then users would be able to call `sort_RUM_by_location.pl` in several ways. The current options would still work:
+`merge_sorted_RUM_files.pl` is called with the output file first, followed by the input files:
 
-    sort_RUM_by_location.pl -maxchunksize 100000 -ram 6 -separate <FILES>
-
-as would the versions with the double-dash prefix:
-
-    sort_RUM_by_location.pl --max-chunk-size 100000 --ram 6 --separate <FILES>
+    merge_sorted_RUM_files.pl RUM_Unique.sorted RUM_Unique.[12].sorted
     
-as well as the short versions:
+It can be difficult for a user to remember that the order of the files is different for the two scripts. I would recommend that for scripts like these, we instead use named arguments to specify the output files and list the input files as positional arguments. So the two scripts would now be called like:
 
-    sort_RUM_by_location.pl -c 100000 -r 6 -s <FILES>
+    sort_RUM_by_location.pl --output RUM_Unique.1.sorted RUM_Unique.1
+    merge_sorted_RUM_files.pl --output RUM_Unique.sorted RUM_Unique.[12].sorted
     
+Or with the short `-o` option:
+
+    sort_RUM_by_location.pl -o RUM_Unique.2 RUM_Unique.2.sorted
+    merge_sorted_RUM_files.pl -o RUM_Unique.sorted RUM_Unique.[12].sorted
+
+### RUM_runner.pl options
+
+Both of the suggestions I made above apply in particular to `RUM_runner.pl` script. Perhaps the most basic way to call `RUM_runner.pl` is:
+
+    RUM_runner.pl \
+      <configfile> \
+      <forward-reads>,,,<reverse-reads> \
+      <output dir> \
+      <num chunks> \
+      <name>
+
+In running `RUM_runner.pl`, I have found a few things that I think we can improve on:
+
+1. As mentioned above, having too many positional arguments can be
+   confusing, because it can be hard to remember the order of them.
+
+2. Having the forward and reverse reads specified as a `,,,`-delimited
+   pair makes it so that the shell doesn't resolve the path.  For
+   example, if I do:
+   
+        RUM_runner.pl ... ~/forward.fq,,,~/reverse.fq ...
+        
+   the shell doesn't expand `~/` to my home directory, so the Perl
+   script actually gets the literal value
+   "~/forward.fq,,,~/reverse.fq" passed into it. This can be
+   surprising to a user, since we're normally used to the shell
+   expanding filenames
+   
+I would recommend that we instead use named arguments:
+
+    RUM_runner.pl \
+      --config     <config-file> \
+      --forward    <forward-reads> \
+      --reverse    <reverse-reads> \
+      --output-dir <output-dir> \
+      --chunks     <num-chunks> \
+      --name       <name>
+      
+While this is certainly a bit more verbose, I think it's more self-documenting, and it also allows us to make the error messages a little more explanatory. For example, if a user left out the `--config` option, we could simply say:
+
+    Please provide a config file with the --config argument.
+
+Parsing these named arguments will require very little code using Getopt::Long.
+
 Job Scheduling
 --------------
 
