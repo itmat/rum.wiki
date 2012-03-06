@@ -19,7 +19,7 @@ Installing RUM
 
 ### Self-Install Script
 
-RUM has a self-install script that should work for most 64 bit Linux and Mac platforms. Simply download the [rum_install](https://github.com/downloads/PGFI/rum/rum_install) script and run it, providing a single command line argument: the directory where you want to install the RUM pipeline and indexes. After RUM installs itself, it will prompt you to install some indexes. You can install indexes one at a time by entering a number of an index to install. Enter 'q' or hit Control-C to quit.
+RUM has a self-install script that should work for most 64 bit Linux and Mac platforms. Simply download the [rum_install.pl](https://github.com/downloads/PGFI/rum/rum_install.pl) script and run it, providing a single command line argument: the directory where you want to install the RUM pipeline and indexes. After RUM installs itself, it will prompt you to install some indexes. You can install indexes one at a time by entering a number of an index to install. Enter 'q' or hit Control-C to quit.
 
 **Note**: If you are going to make your own indexes, or are just updating the scripts, then you can skip the index installation step by just just hitting 'q' when prompted for an index to install. You can always install more indexes later by running `rum_indexes`, which is the `bin` directory. Please run `rum_indexes -h` to learn how to use it.
 
