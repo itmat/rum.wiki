@@ -67,10 +67,10 @@ use Getopt::Long;
 my $log = RUM::Logger->get_logger(__PACKAGE__);
 
 GetOptions("verbose|v" => \(my $verbose),
-             "debug|d" => \(my $debug));
+             "quiet|q" => \(my quiet));
 
-$log->level($INFO) if $verbose;
-$log->level($DEBUG) if $debug;
+$log->more_logging(1) if $verbose;
+$log->less_logging(1) if $quiet;
  ...
 
 $log->info("Read $count lines from $in_filename") if $log->is_info;
@@ -79,7 +79,8 @@ $log->info("Read $count lines from $in_filename") if $log->is_info;
 
 The `get_logger` method could check to see of Log::Log4perl is installed. If so, it would simply delegate to Log::Log4perl and return one of its loggers. This way, if a user has Log::Log4perl installed, they can control the behaviour of the logging through a LOG::Log4perl configuration file. If they don't have it installed, `get_logger` would return a `RUM::Logger` object that provides the following functions:
 
-* `$log->level(LEVEL)` - Set the log level
+* `$log->more_logging(DELTA)` - Increase log level by DELTA
+* `$log->less_logging(DELTA)` - Decrease log level by DELTA
 * `$log->is_debug()` - Return true if debug-level logging is on
 * ... repeated for all the other levels
 * `$log->debug(MESSAGE)` - Log the message if debug-level logging is on
