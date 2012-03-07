@@ -54,7 +54,7 @@ A RUM script should call a logging function and give it a message and a level. T
 
 It might be useful to allow the user to control where logging output is printed. For example, some users might want a separate log file for each run of each script. In this case the name of the file could capture information about the script name and perhaps the job id or chunk number. Others might want all logging to be appended to a single file. In this case we would want each line in the logging output to indicate which script and job id or chunk number it came from.
 
-We could easily control this using Log4perl; its configuration file handles these kinds of concerns. If we don't use Log4perl, we may want to control the the logging output with command-line options.
+We could easily control this using Log4perl; its configuration file handles these kinds of concerns. I would suggest that we do not attempt to implement this in our simple Logger module, and instead encourage users to install Log4perl if they want advanced logging features.
 
 ### Integration with Log::Log4perl
 
