@@ -8,7 +8,7 @@ Here are some ideas that I think we should consider implementing for RUM. In gen
 Logging
 -------
 
-It would be great if we could make the components of RUM a little more consistent about logging. I think it can be difficult for users to know where to look to determine the status of their jobs. We may want to consider using a logging library like Log::Log4perl in order to encourage consistent logging practices, but at the very least, we can implement a simple common logging module and gradually change all of the scripts to use it. We can even start with a simple implementation of a logging module that delegates to Log4perl if Log4perl is installed, otherwise prints the log messages without delegating. 
+It would be great if we could make the components of RUM a little more consistent about logging. I think it can be difficult for users to know where to look to determine the status of their jobs. I would suggest that we create a common logging module and gradually change the scripts so that it sends all log messages through this common interface. We can even have the common logging module check to see if Log::Log4perl is installed. If Log::Log4perl is installed our logger can delegate to it, otherwise it can just print the messages on its own. This way a user who does not have Log4perl installed will still get some basic logging, and if they decide to install Log4perl some fancy logging features will automatically get turned on.
 
 ### Log Levels
 
