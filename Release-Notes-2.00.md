@@ -159,15 +159,6 @@ cluster, you won't see that output but you can always use `rum_runner
 status` to check on the status of the job, and you should see that it
 immediately recognizes which steps have already been run.
 
-Error Handling, Job Cancellation
---------------------------------
-
-RUM 2.00 should handle errors and allow you to kill a running job a
-little more smoothly than RUM 1.x. For example, if you are running RUM
-in a terminal, simply hitting CTRL-C should kill the parent process as
-well as all subprocesses. If you find that it doesn't, please open an
-issue [here](https://github.com/PGFI/rum/issues).
-
 Logging
 -------
 
@@ -189,17 +180,27 @@ you don't. In either case, all of the log files will be placed in a
 * `rum_errors_NNN.log`. Errors for chunk NNN. This should be empty if
   all goes well.
 
-Installation
-------------
+Error Handling, Job Cancellation
+--------------------------------
 
-TODO: Describe me.
+RUM 2.00 should handle errors and allow you to kill a running job a
+little more smoothly than RUM 1.x. For example, if you are running RUM
+in a terminal, simply hitting CTRL-C should kill the parent process as
+well as all subprocesses. If you find that it doesn't, please open an
+issue [here](https://github.com/PGFI/rum/issues).
 
 Other Changes
 -------------
+
+* RUM now follows the convention for Perl modules. We use Makefile.PL
+  to drive the installation. Please see the `INSTALL.md` file in your
+  distribution for installation instructions.
 
 * Intermediate output files produced for the chunks now go in
   `*output-dir*/chunks`.
 
 * Log files all go in `*output-dir*/log`.
 
-* Extensible mechanism for running jobs on a cluster.
+* The mechanism for running jobs on an SGE cluster has been made
+  extensible, so that we may be able to support other types of
+  clusters in the future.
