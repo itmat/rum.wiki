@@ -24,16 +24,16 @@ specified by the first command-line argument:
   directory, starting at the first step that hasn't already been run.
 
 
-* `rum_runner clean ...`: Remove intermediate output files from a
+* `rum_runner clean -o *dir*`: Remove intermediate output files from a
   specified output directory. Useful if you ran `rum_runner align
   --no-clean ...`
 
-* `rum_runner help ...`: Get help. Use `rum_runner help *action*` to
+* `rum_runner help [action]`: Get help. Use `rum_runner help *action*` to
   get help for a particular action.
 
-* `rum_runner kill ...`: Stop a job running in a specified directory.
+* `rum_runner kill -o *dir*`: Stop a job running in a specified directory.
 
-* `rum_runner status ...`: Check on the status of a job in a specified
+* `rum_runner status -o *dir*`: Check on the status of a job in a specified
   directory.
 
 * `rum_runner version`: Print out the version of RUM.
