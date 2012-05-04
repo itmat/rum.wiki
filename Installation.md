@@ -13,44 +13,48 @@ Unless you have a relatively small genome, then you'll probably need a 64 bit ma
 Installing RUM
 --------------
 
-**Current Version**: v1.10, released Jan 10th, 2012
+The new recommended way to install RUM is to use the standard Perl
+module installation process:
 
-[RUM release history](http://www.cbil.upenn.edu/RUM/versions.php) 
+```sh
+perl Makefile.PL
+make
+make test # (optional, takes a couple minutes)
+make install # (may need sudo)
+```
 
-### Self-Install Script
+You should also be able to install RUM in a non-standard location by
+passing a `PREFIX=/some/path` option to the `perl Makefile.PL step`,
+but if you do that you'll need to modify your PERL5LIB so that perl
+can find the RUM libraries. Installing it in a system location is
+easiest.
 
-RUM has a self-install script that should work for most 64 bit Linux and Mac platforms. Simply download the [rum_install.pl](https://github.com/downloads/PGFI/rum/rum_install.pl) script and run it, providing a single command line argument: the directory where you want to install the RUM pipeline and indexes. After RUM installs itself, it will prompt you to install some indexes. You can install indexes one at a time by entering a number of an index to install. Enter 'q' or hit Control-C to quit.
+Installing Indexes
+------------------
 
-**Note**: If you are going to make your own indexes, or are just updating the scripts, then you can skip the index installation step by just just hitting 'q' when prompted for an index to install. You can always install more indexes later by running `rum_indexes`, which is the `bin` directory. Please run `rum_indexes -h` to learn how to use it.
+Then you should use the `rum_indexes` program to install one or more
+indexes. By default it will install indexes in the location where you
+installed RUM itself, but you can use the `--prefix` option to tell it
+to install indexes somewhere else:
 
-### From Git
+```sh
+# Install them where you installed rum
+rum_indexes
 
-You can also install RUM by simply cloning the [git repository](https://github.com/PGFI/rum). If you use this method, you will need to install indexes using `rum_indexes`.
+# Install them in ~/rum-indexes
+rum_indexes --prefix ~/rum-indexes
+```
 
-Indexes
--------
+Note that you will need a lot of available disk space in order to
+install indexes.
 
-Once you have RUM installed you can use the `rum_indexes` tool to list, install, and remove indexes. Please run `rum_indexes -h` to learn how to use it. At the moment the following indexes are available:
 
-1. *Homo sapiens* (build hg19) (**human**)
-2. *Homo sapiens* (build hg18) (**human**)
-3. *Mus musculus* (build mm9) (**mouse**)
-4. *Danio rerio* (build danRer7) (**zebrafish**)
-5. *Drosophila melanogaster* (build dm3) (**fruit fly**)
-6. *Anopheles gambiae* (build anoGam1) (**mosquito**)
-7. *Caenorhabditis elegans* (build c36) (**nematode worm**)
-8. *Saccharomyces cerevisiae* (build sacCer3) (**yeast**)
-9. *Rattus norvegicus* (build m4) (**rat**)
-10. *Sus scrofa* (build susScr2) (**pig**)
-11. *Canis lupus familiaris* (build canFam2) (**dog**)
-12. *Pan troglodytes* (build panTro2) (**chimpanzee**)
-13. *Pongo pygmaeus abelii* (build ponAbe2) (**orangutan**)
-14. *Macaca mulatta* (build rheMac2) (**rhesus monkey**)
-15. *Gallus gallus* (build galGal3) (**chicken**)
-16. *Plasmodium falciparum* (build 06-2010) (**malaria parasite**)
-17. *Arabidopsis thaliana* (build TAIR10) (**arabadopsis**)
+Running From Git
+----------------
 
-We will be expanding this list regularly. If you require a different organism, instructions are given below to build your own custom indexes. Or write us, we may be able to provide it.
+You can also install RUM by simply cloning the [git
+repository](https://github.com/PGFI/rum) and installing the indexes as
+described above.
 
 Platform-Specific Notes
 -----------------------
