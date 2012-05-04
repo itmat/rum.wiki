@@ -41,6 +41,36 @@ specified by the first command-line argument:
 Pick Up Where I Left Off
 ------------------------
 
+If you start running a job and it stops for some reason, simply
+running `rum_runner align -o *dir*` should make it pick up from the
+last step it succesfully ran. For example, suppose you run a job like this:
+
+```sh
+rum_runner align \
+  -o sample01 \
+  --name sample01 \
+  --config ~/rum/rum.config_mm9 \
+  --chunks 30 \
+  ~/samples/sample01/forward.fq ~/samples/sample01/reverse.fq
+```
+
+rum_runner will save the settings for the job, including the name,
+number of chunks, input files, and any other parameters, to the file
+`sample01/.rum/job_settings`. As it runs, it will keep track of the
+state of the pipeline, based on which intermediate files are
+present. Then if you stop the job or it fails for some reason, you
+should be able to restart it again simply by running
+
+```sh
+rum_runner align -o sample01
+```
+
+It will load the settings from `sample01/.rum/job_settings`, examine
+the intermediate files to figure out what state it was in when it
+stopped, and then restart from there. If you're running it in a
+terminal, you should see evidence of this in the output. Otherwise,
+you can always check the status with `rum_runner status -o sample01`.
+
 Error Handling, Job Cancellation
 --------------------------------
 
