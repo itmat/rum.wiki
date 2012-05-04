@@ -1,8 +1,10 @@
+There are lots of exciting enhancements in RUM 2.00. This document
+highlights the most visible changes between RUM 1.x and RUM 2.00.
+
 User Interface
 --------------
 
-RUM 2.00 includes extensive changes to the user interface from the 1.x
-versions.
+The command-line interface for RUM has changed in the following ways:
 
 * RUM_runner.pl has been renamed to rum_runner.
 
@@ -23,10 +25,9 @@ specified by the first command-line argument:
 * `rum_runner align ...`: Run the pipeline on a specified output
   directory, starting at the first step that hasn't already been run.
 
-
 * `rum_runner clean -o *dir*`: Remove intermediate output files from a
   specified output directory. Useful if you ran `rum_runner align
-  --no-clean ...`
+  --no-clean ...`.
 
 * `rum_runner help [action]`: Get help. Use `rum_runner help *action*` to
   get help for a particular action.
@@ -165,7 +166,7 @@ Logging
 RUM will now use the popular `LOG::Log4perl` module for logging if you
 have it installed, or will use a simpler home-grown logging module if
 you don't. In either case, all of the log files will be placed in a
-`log` subdirectory of the job directory.
+`log` sub directory of the job directory. The log files are:
 
 * `rum.log` - Main log file, contains output from preprocessing,
   postprocessing, and monitoring chunks.
@@ -195,6 +196,8 @@ Other Changes
 * RUM now follows the convention for Perl modules. We use Makefile.PL
   to drive the installation. Please see the `INSTALL.md` file in your
   distribution for installation instructions.
+
+* We have added lots of unit and integration tests.
 
 * Intermediate output files produced for the chunks now go in
   `*output-dir*/chunks`.
