@@ -38,8 +38,46 @@ specified by the first command-line argument:
 
 * `rum_runner version`: Print out the version of RUM.
 
-Pick Up Where I Left Off
-------------------------
+Job Status
+----------
+
+You can now get a simple report showing the progress of the pipeline
+by running `job status -o *output-dir*`.
+
+It will show you whether you're in the "Preprocessing", "Processing",
+or "Postprocessing" phase. In the processing phase, it will show you
+each step, along with an X for each chunk that has completed that
+step. It should look something like this:
+
+```
+Processing in 10 chunks
+-----------------------
+XXXXXXXXXX Run bowtie on genome
+XXXXXXXXXX Run bowtie on transcriptome
+XXXXXXXXXX Separate unique and non-unique mappers from genome bowtie output
+XXXXXXXXXX Separate unique and non-unique mappers from transcriptome bowtie
+           output
+XXXXXXXXXX Merge unique mappers together
+XXXXXXXXXX Merge non-unique mappers together
+XXXXXXXXXX Make a file containing the unmapped reads, to be passed into
+           blat
+XXX  X X X Run blat on unmapped reads
+XXX  X X X Run mdust on unmapped reads
+         X Parse blat output
+         X Merge bowtie and blat results
+           Clean up RUM files
+           Produce RUM_Unique
+           Sort RUM_Unique by location
+           Sort cleaned non-unique mappers by ID
+           Remove duplicates from NU
+           Create SAM file
+           Create non-unique stats
+           Sort RUM_NU
+           Generate quants
+```
+
+Restarting
+----------
 
 If you start running a job and it stops for some reason, simply
 running `rum_runner align -o *dir*` should make it pick up from the
@@ -67,9 +105,29 @@ rum_runner align -o sample01
 
 It will load the settings from `sample01/.rum/job_settings`, examine
 the intermediate files to figure out what state it was in when it
-stopped, and then restart from there. If you're running it in a
-terminal, you should see evidence of this in the output. Otherwise,
-you can always check the status with `rum_runner status -o sample01`.
+stopped, and then restart from there. If you're running it in a single
+chunk in a terminal, it will tell you which steps it is skipping:
+
+```
+(skipping) Run bowtie on genome
+(skipping) Run bowtie on transcriptome
+(skipping) Separate unique and non-unique mappers from genome bowtie output
+(skipping) Separate unique and non-unique mappers from transcriptome bowtie
+              output
+(skipping) Merge unique mappers together
+(running)  Merge non-unique mappers together
+(running)  Make a file containing the unmapped reads, to be passed into
+              blat
+(running)  Run blat on unmapped reads
+(running)  Run mdust on unmapped reads
+(running)  Parse blat output
+(running)  Merge bowtie and blat results
+```
+
+If you're running it in multiple chunks, in the background, or on a
+cluster, you won't see that output but you can always use `rum_runner
+status` to check on the status of the job, and you should see that it
+immediately recognizes which steps have already been run.
 
 Error Handling, Job Cancellation
 --------------------------------
@@ -105,3 +163,13 @@ Installation
 ------------
 
 TODO: Describe me.
+
+Other Changes
+-------------
+
+* Intermediate output files produced for the chunks now go in
+  `*output-dir*/chunks`.
+
+* Log files all go in `*output-dir*/log`.
+
+* Extensible mechanism for running jobs on a cluster.
