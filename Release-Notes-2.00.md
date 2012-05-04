@@ -15,6 +15,29 @@ versions.
   checking the status of a job, and performing other common
   actions. See actions, below.
 
+### Actions
+
+rum_runner now has several different actions you can run. An action is
+specified by the first command-line argument:
+
+* `rum_runner align ...`: Run the pipeline on a specified output
+  directory, starting at the first step that hasn't already been run.
+
+
+* `rum_runner clean ...`: Remove intermediate output files from a
+  specified output directory. Useful if you ran `rum_runner align
+  --no-clean ...`
+
+* `rum_runner help ...`: Get help. Use `rum_runner help *action*` to
+  get help for a particular action.
+
+* `rum_runner kill ...`: Stop a job running in a specified directory.
+
+* `rum_runner status ...`: Check on the status of a job in a specified
+  directory.
+
+* `rum_runner version`: Print out the version of RUM.
+
 Pick Up Where I Left Off
 ------------------------
 
