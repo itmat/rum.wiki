@@ -76,6 +76,36 @@ XXX  X X X Run mdust on unmapped reads
            Generate quants
 ```
 
+This shows that all 10 chunks are past the "Make a file containing the
+unmapped reads..." step, 6 of them are past the "Run mdust..." step,
+and one is past the "Merge bowtie and blat results step".
+
+In the postprocessing phase, the output should look something like
+this:
+
+```
+Postprocessing
+--------------
+X Merge RUM_NU files
+X Make non-unique coverage
+X Merge RUM_Unique files
+X Compute mapping statistics
+X Make unique coverage
+X Finish mapping stats
+X Merge SAM headers
+X Concatenate SAM files
+X Merge novel exons
+X Merge quants
+  make_junctions
+  Sort junctions (all, bed) by location
+  Sort junctions (all, rum) by location
+  Sort junctions (high-quality, bed) by location
+  Get inferred internal exons
+```
+
+There is only one column of X's, since the postprocessing phase is not
+run in parallel.
+
 Restarting
 ----------
 
