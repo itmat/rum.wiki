@@ -192,6 +192,33 @@ issue [here](https://github.com/PGFI/rum/issues).
 
 Use `rum_runner help` to see the full description of the `rum_runner kill ... ` action.
 
+Third-Party Libraries
+---------------------
+
+### Autodie
+
+You will now need the `autodie` Perl module. If you are using perl >=
+5.10, this should already be installed. If not, you may neet to
+install it. You should be able to install it very quickly by running:
+
+```
+cpan -i autodie
+```
+
+### Log::Log4perl
+
+Log::Log4perl is recommended, but not required. You should be able to
+install it by running:
+
+```
+cpan -i Log::Log4perl
+```
+
+If you have Log::Log4perl, you will be able to control logging output
+by modifying the `conf/rum_logging.conf` file in the RUM
+distribution. See http://mschilli.github.com/log4perl/ for more
+information.
+
 Other Changes
 -------------
 
