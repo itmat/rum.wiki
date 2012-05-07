@@ -190,6 +190,8 @@ in a terminal, simply hitting CTRL-C should kill the parent process as
 well as all subprocesses. If you find that it doesn't, please open an
 issue [here](https://github.com/PGFI/rum/issues).
 
+Use `rum_runner help` to see the full description of the `rum_runner kill ... ` action.
+
 Other Changes
 -------------
 
