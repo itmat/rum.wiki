@@ -8,18 +8,18 @@ The command-line interface for RUM has changed in the following ways:
 
 * RUM_runner.pl has been renamed to rum_runner.
 
-* Command-line options have changed. Long options start with two
+* Command-line options have changed to match standard Unix conventions. Long options start with two
   dashes, e.g. `--config` or `--strand-specific`. Short options only
   have one dash, e.g. `-o`. Please run `rum_runner help` for help
   information.
 
-* rum_runner has multiple modes of operation, for running a pipeline,
-  checking the status of a job, and performing other common
-  actions. See actions, below.
+* `rum_runner` now has multiple actions that it can perform:  running a pipeline,
+  checking the status of a job; and performing other common
+  actions. See **Actions** section, below for a full list and description of each.
 
 ### Actions
 
-rum_runner now has several different actions you can run. An action is
+`rum_runner` now has several different actions you can run. An action is
 specified by the first command-line argument:
 
 * `rum_runner align ...`: Run the pipeline on a specified output
