@@ -8,14 +8,15 @@ The command-line interface for RUM has changed in the following ways:
 
 * RUM_runner.pl has been renamed to rum_runner.
 
-* Command-line options have changed to match standard Unix conventions. Long options start with two
-  dashes, e.g. `--config` or `--strand-specific`. Short options only
-  have one dash, e.g. `-o`. Please run `rum_runner help` for help
-  information.
+* Command-line options have changed to match standard Unix
+  conventions. Long options start with two dashes, e.g. `--index` or
+  `--strand-specific`. Short options only have one dash,
+  e.g. `-o`. Please run `rum_runner help` for help information.
 
-* `rum_runner` now has multiple actions that it can perform:  running a pipeline,
-  checking the status of a job; and performing other common
-  actions. See **Actions** section, below for a full list and description of each.
+* `rum_runner` now has multiple actions that it can perform: running a
+  pipeline, checking the status of a job; and performing other common
+  actions. See **Actions** section, below for a full list and
+  description of each.
 
 ### Actions
 
@@ -118,7 +119,7 @@ last step it succesfully ran. For example, suppose you run a job like this:
 rum_runner align \
   -o sample01 \
   --name sample01 \
-  --config ~/rum/rum.config_mm9 \
+  --index ~/rum-indexes/mm9 \
   --chunks 30 \
   ~/samples/sample01/forward.fq ~/samples/sample01/reverse.fq
 ```
