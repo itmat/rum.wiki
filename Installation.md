@@ -75,16 +75,27 @@ The new recommended way to install RUM is to use the standard Perl
 module installation process:
 
 ```
+# Assuming that you are in the root directory of RUM
 perl Makefile.PL
 make
 make test # (optional, takes a couple minutes)
+```
+
+If you wish to install RUM system wide:
+
+```
 make install # (may need sudo)
 ```
 
-You should also be able to install RUM in a non-standard location by
-passing a `INSTALL_BASE=/some/path` option to the `perl Makefile.PL
-step`. RUM should automatically find all of its perl modules if you
+You can also install RUM system wide in a non-standard location  by
+passing a `INSTALL_BASE=/some/path` option to the `perl Makefile.PL`.
+RUM should automatically find all of its perl modules if you
 install it in this manner.
+
+_Note:_ Perl 5.8.x does not recognize the `INSTALL_BASE` option.
+In this case, it is better to put the source distribution in the
+desired installation directory, followed by `perl Makefile.PL && make`.
+This will set the proper include paths for RUM libraries and scripts.
 
 Installing Indexes
 ------------------
