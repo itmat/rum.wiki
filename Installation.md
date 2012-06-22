@@ -17,7 +17,7 @@ options, the defaults generally give good results.*
 Publication
 -----------
 
-[Comparative Analysis of RNA-Seq Alignment Algorithms and the RNA-Seq Unified Mapper (RUM)](http://www.ncbi.nlm.nih.gov/pubmed/21775302?dopt=Abstract) Gregory R. Grant, Michael H. Farkas, Angel Pizarro, Nicholas Lahens, Jonathan Schug, Brian Brunk, Christian J. Stoeckert Jr, John B. Hogenesch and Eric A. Pierce. 
+[Comparative Analysis of RNA-Seq Alignment Algorithms and the RNA-Seq Unified Mapper (RUM)](http://www.ncbi.nlm.nih.gov/pubmed/21775302?dopt=Abstract) Gregory R. Grant, Michael H. Farkas, Angel Pizarro, Nicholas Lahens, Jonathan Schug, Brian Brunk, Christian J. Stoeckert Jr, John B. Hogenesch and Eric A. Pierce.
 
 Restrictions
 ------------
@@ -74,7 +74,7 @@ https://github.com/PGFI/rum.
 The new recommended way to install RUM is to use the standard Perl
 module installation process:
 
-```sh
+```
 perl Makefile.PL
 make
 make test # (optional, takes a couple minutes)
