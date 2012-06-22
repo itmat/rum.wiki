@@ -1,13 +1,18 @@
 There are lots of exciting enhancements in RUM 2.0. This document highlights the most visible changes between RUM 1.x and RUM 2.0.
 
+Standard Perl Installation
+--------------------------
+
+RUM now follows the convention for Perl modules. We use `Makefile.PL` to drive the installation. Please see the `README.md` file in your distribution or the [Installation wiki page](wiki/Installation) for installation instructions.
+
 Better SAM output
 -----------------
 
 We have revised the output SAM formatted results so that they validate against the [Picard SAM parser](http://picard.sourceforge.net/).
 
 
-User Interface
---------------
+Cleaner User Interface
+----------------------
 
 The command-line interface for RUM has changed in the following ways:
 
@@ -18,12 +23,9 @@ The command-line interface for RUM has changed in the following ways:
   `--strand-specific`. Short options only have one dash,
   e.g. `-o`. Please run `rum_runner help` for help information.
 
-* `rum_runner` now has multiple actions that it can perform: running a
-  pipeline, checking the status of a job; and performing other common
-  actions. See **Actions** section, below for a full list and
-  description of each.
+* `rum_runner` now has multiple actions that it can perform: running a pipeline; checking the status of a job; killing a job; and performing other common actions. See **[Actions](actions)** section, below for a full list and description of each.
 
-### Actions
+#### Actions [actions]
 
 `rum_runner` now has several different actions you can run. An action is
 specified by the first command-line argument:
@@ -49,7 +51,7 @@ Job Status
 ----------
 
 You can now get a simple report showing the progress of the pipeline
-by running `job status -o *output-dir*`.
+by running `rum_runner status -o *output-dir*`.
 
 It will show you whether you're in the "Preprocessing", "Processing",
 or "Postprocessing" phase. In the processing phase, it will show you
@@ -234,10 +236,6 @@ information.
 
 Other Changes
 -------------
-
-* RUM now follows the convention for Perl modules. We use Makefile.PL
-  to drive the installation. Please see the `README.md` file in your
-  distribution for installation instructions.
 
 * We have added lots of unit and integration tests.
 
