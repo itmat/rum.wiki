@@ -3,7 +3,7 @@ There are lots of exciting enhancements in RUM 2.0. This document highlights the
 Standard Perl Installation
 --------------------------
 
-RUM now follows the convention for Perl modules. We use `Makefile.PL` to drive the installation. Please see the `README.md` file in your distribution or the [Installation wiki page](wiki/Installation) for installation instructions.
+RUM now follows the convention for Perl modules. We use `Makefile.PL` to drive the installation. Please see the `README.md` file in your distribution or the [Installation wiki page](Installation) for installation instructions.
 
 Better SAM output
 -----------------
