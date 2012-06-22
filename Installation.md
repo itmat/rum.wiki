@@ -45,7 +45,7 @@ You will now need the `autodie` Perl module. If you are using perl >=
 5.10, this should already be installed. If not, you may neet to
 install it. You should be able to install it very quickly by running:
 
-```
+```sh
 cpan -i autodie
 ```
 
@@ -54,7 +54,7 @@ cpan -i autodie
 Log::Log4perl is recommended, but not required. You should be able to
 install it by running:
 
-```
+```sh
 cpan -i Log::Log4perl
 ```
 
@@ -74,7 +74,7 @@ https://github.com/PGFI/rum.
 The new recommended way to install RUM is to use the standard Perl
 module installation process:
 
-```
+```sh
 # Assuming that you are in the root directory of RUM
 perl Makefile.PL
 make
@@ -83,7 +83,7 @@ make test # (optional, takes a couple minutes)
 
 If you wish to install RUM system wide:
 
-```
+```sh
 make install # (may need sudo)
 ```
 
