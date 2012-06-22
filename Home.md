@@ -1,4 +1,5 @@
 # RUM : RNA Seq Unified Mapper
+ <img style="float:right" src="http://www.cbil.upenn.edu/RUM/RUMPC2_small2.gif" class="float: right"></img>
 
 Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapper (RUM).
 
