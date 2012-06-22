@@ -1,5 +1,10 @@
-There are lots of exciting enhancements in RUM 2.00. This document
-highlights the most visible changes between RUM 1.x and RUM 2.00.
+There are lots of exciting enhancements in RUM 2.0. This document highlights the most visible changes between RUM 1.x and RUM 2.0.
+
+Better SAM output
+-----------------
+
+We have revised the output SAM formatted results so that they validate against the [Picard SAM parser](http://picard.sourceforge.net/).
+
 
 User Interface
 --------------
@@ -140,7 +145,7 @@ the intermediate files to figure out what state it was in when it
 stopped, and then restart from there. If you're running it in a single
 chunk in a terminal, it will tell you which steps it is skipping:
 
-```
+```sh
 (skipping) Run bowtie on genome
 (skipping) Run bowtie on transcriptome
 (skipping) Separate unique and non-unique mappers from genome bowtie output
@@ -156,10 +161,17 @@ chunk in a terminal, it will tell you which steps it is skipping:
 (running)  Merge bowtie and blat results
 ```
 
-If you're running it in multiple chunks, in the background, or on a
-cluster, you won't see that output but you can always use `rum_runner
-status` to check on the status of the job, and you should see that it
-immediately recognizes which steps have already been run.
+Restarting on a Cluster
+-----------------------
+
+Restarting RUM alignments on a compute cluster  (e.g.  `--qsub`) __is the same__ as restarting local runs:
+
+```
+rum_runner align -o sample01
+```
+
+The difference is that you will not see the status messages, they will be written to a log instead. You can always see the current status of the run by tailing the log files or with `rum_runner status -o sample01`.
+
 
 Logging
 -------
@@ -185,13 +197,13 @@ you don't. In either case, all of the log files will be placed in a
 Error Handling, Job Cancellation
 --------------------------------
 
-RUM 2.00 should handle errors and allow you to kill a running job a
+RUM 2.x should handle errors and allow you to kill a running job a
 little more smoothly than RUM 1.x. For example, if you are running RUM
 in a terminal, simply hitting CTRL-C should kill the parent process as
 well as all subprocesses. If you find that it doesn't, please open an
 issue [here](https://github.com/PGFI/rum/issues).
 
-Use `rum_runner help` to see the full description of the `rum_runner kill ... ` action.
+Use `rum_runner help kill` to see the full description of the `rum_runner kill ... ` action.
 
 Third-Party Libraries
 ---------------------
@@ -224,7 +236,7 @@ Other Changes
 -------------
 
 * RUM now follows the convention for Perl modules. We use Makefile.PL
-  to drive the installation. Please see the `INSTALL.md` file in your
+  to drive the installation. Please see the `README.md` file in your
   distribution for installation instructions.
 
 * We have added lots of unit and integration tests.

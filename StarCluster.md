@@ -18,7 +18,8 @@ We will use the officially supported Python `boto` library to create a volume fo
 First make sure that boto is installed.
 
 ```
-sudo easy_install boto
+# you may need to use sudo to do this
+easy_install boto
 ```
 
 Then use the following script to create a new EBS volume from the public RUM snapshot. Pay particular attention to the *availability zone* to make sure it matches StarCluster's configured zone. The script also assumes that you have exported your AWS credentials to your shell:
@@ -45,10 +46,10 @@ v = conn.create_volume(size,zone,snapshot)
 print v
 ```
 
-Save this script to your filesystem and run it:
+Save this script to your filesystem and run it (in this case we named it `create_rum_ebs.py`:
 
 ```
-python createrumebs.py
+python create_rum_ebs.py
 ```
 
 *ALTERNATIVE METHOD*
@@ -69,14 +70,14 @@ volume_id = vol-a123bcd4
 mount_path = /ngstools
 device = /dev/sdf
 ```
-*Note:* that I have hard-coded the mount device in the definition. This is due to a particular bug in starcluster that will not automatically mount devices that are not partitioned (e.g. /dev/sdz1)
+*Note:* that I have hard-coded the mount device in the definition. This is due to a particular bug in starcluster that will not automatically mount devices that are not partitioned (e.g. /dev/sdz1). This may have already been fixed in newer releases of StarCluster.
 
 ## 4. Create EBS volumes to store input reads and RUM results ##
 
 Next, we create *and format* the volumes for storing input reads and results. RUM needs lots of scratch space. It is recommended that you allow for 1TB of space per Illumina flowcell analysis. We will use StarCluster for this task:
 
 ```
-starcluster createvolume --name=ngsdata 1024 us-east-1a
+starcluster createvolume --name=ngsdata -d -m "mkfs.ext4" 1024 us-east-1a
 starcluster createvolume --name=rumresults 1024 us-east-1a
 ```
 
