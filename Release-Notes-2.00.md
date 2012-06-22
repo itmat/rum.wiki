@@ -166,7 +166,7 @@ Restarting on a Cluster
 
 Restarting RUM alignments on a compute cluster  (e.g.  `--qsub`) __is the same__ as restarting local runs:
 
-```
+```sh
 rum_runner align -o sample01
 ```
 
@@ -214,7 +214,7 @@ You will now need the `autodie` Perl module. If you are using perl >=
 5.10, this should already be installed. If not, you may neet to
 install it. You should be able to install it very quickly by running:
 
-```
+```sh
 cpan -i autodie
 ```
 
@@ -223,7 +223,7 @@ cpan -i autodie
 Log::Log4perl is recommended, but not required. You should be able to
 install it by running:
 
-```
+```sh
 cpan -i Log::Log4perl
 ```
 
