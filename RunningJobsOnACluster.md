@@ -55,6 +55,8 @@ If your cluster is not based on Sun Grid Engine, but is Linux-based,
 you can probably still use RUM to process the input in parallel on
 your cluster, but you will need to run the job in several steps.
 
+### Preprocessing
+
 The first step is to split the input files into chunks:
 
 ```sh
@@ -69,6 +71,8 @@ rum_runner align         \
 
 The `--preprocess` option tells it just to do the preprocessing phase
 and then stop.
+
+### Processing
 
 The next step is to actually process each chunk. You would do that by
 running a command like this for each chunk:
@@ -93,6 +97,8 @@ use to submit the jobs will depend on the architecture of your
 cluster. At the very least, you should be able to write a simple shell
 script that ssh'es into N nodes and runs a command similar to the
 above on each node.
+
+### Postprocessing
 
 After all the chunks have finished, you will need to run a
 postprocessing step on one node to merge all the results together:
