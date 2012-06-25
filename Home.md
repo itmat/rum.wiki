@@ -7,10 +7,10 @@ Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapp
 ## About
 
 * [Installation](wiki/Installation)
-* [User Guide](http://www.cbil.upenn.edu/RUM/userguide.php)
+* [User guide](http://www.cbil.upenn.edu/RUM/userguide.php)
 * [AWS via StarCluster](wiki/StarCluster)
-* [Developer Guide](wiki/Developer-Guide)
-* [Running jobs on a cluster](wiki/RunningJobsOnACluster)
+* [Developer guide](wiki/Developer-Guide)
+* [Running a job on a cluster](wiki/Running a job on a cluster)
 
 ## Release Notes
 
