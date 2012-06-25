@@ -1,6 +1,15 @@
 Running a job on a cluster
 ==========================
 
+A RUM job is divided into three separate phases. In the first phase,
+*preprocessing*, we perform some checks on the input files of reads
+and split them up into subsets, or "chunks". In the second phase,
+*processing*, we align the reads to the genome and transcriptome. If
+the job is being run on a cluster, we can split this work up among the
+different nodes of the cluster. In the last phase, *postprocessing*,
+we merge the results from all the chunks together and create some
+reports.
+
 Sun Grid Engine
 ---------------
 
@@ -11,7 +20,7 @@ on `forward.fq` and `reverse.fq` in the current directory, assuming
 you have the rum indexes installed in ~/rum-indexes, you could run:
 
 ```sh
-rum_runner align \
+rum_runner align         \
     --output sample123   \
     --name   sample123   \
     --index  indexes/mm9 \
@@ -35,7 +44,7 @@ your cluster, but you will need to run the job in several steps.
 The first step is to split the input files into chunks, and then stop.
 
 ```sh
-rum_runner align \
+rum_runner align         \
     --output sample123   \
     --name   sample123   \
     --index  indexes/mm9 \
@@ -65,11 +74,11 @@ the other job settings in a file called
 other settings like `--name`, `--index`, or `--chunks` later.
 
 If you were running a job in 30 chunks, you would submit a command
-like the above for `$chunk` from 1 through 30 inclusive. The method
-you actually use to submit the jobs will depend on the architecture of
-your cluster. At the very least, you should be able to write a simple
-shell script that ssh'es into N nodes and runs a command similar to
-the above on each node.
+like the above for `$chunk` from 1 through 30. The method you actually
+use to submit the jobs will depend on the architecture of your
+cluster. At the very least, you should be able to write a simple shell
+script that ssh'es into N nodes and runs a command similar to the
+above on each node.
 
 After all the chunks have finished, you will need to run a
 postprocessing step on one node to merge all the results together:
