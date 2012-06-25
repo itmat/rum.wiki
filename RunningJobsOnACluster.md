@@ -19,3 +19,61 @@ rum_runner align \
     --qsub               \
     forward.fq reverse.fq
 ```
+
+The `--output`, `--name`, and `--index` options are standard for all
+jobs, and the *.fq files are just the input reads. `--chunks 30` tells
+RUM to split the job into 30 chunks, and `--qsub` tells it to submit
+each of those chunks as a job on the grid engine.
+
+Other clusters with shell access
+--------------------------------
+
+If your cluster is not based on Sun Grid Engine, but is Linux-based,
+you can probably still use RUM to process the input in parallel on
+your cluster, but you will need to run the job in several steps.
+
+The first step is to split the input files into chunks, and then stop.
+
+```sh
+rum_runner align \
+    --output sample123   \
+    --name   sample123   \
+    --index  indexes/mm9 \
+    --chunks 30          \
+    --preprocess         \
+    forward.fq reverse.fq
+```
+
+The `--preprocess` option tells it just to do the preprocessing phase
+and then stop.
+
+The next step is to actually process each chunk. You would do that by
+running a command like this for each chunk:
+
+```sh
+rum_runner align \
+    --output sample123 \
+    --process          \
+    --chunk $chunk
+```
+
+where `$chunk` is an integer between 1 and the number of chunks you
+specified with the `--chunks` option. Note the first time you run
+`rum_runner align ...` on an `--output` directory, it will save all
+the other job settings in a file called
+`$output/.rum/job_settings`. This means you won't have to specify the
+other settings like `--name`, `--index`, or `--chunks` later.
+
+If you were running a job in 30 chunks, you would submit a command
+like the above for `$chunk` from 1 through 30 inclusive. The method
+you actually use to submit the jobs will depend on the architecture of
+your cluster. At the very least, you should be able to write a simple
+shell script that ssh'es into N nodes and runs a command similar to
+the above on each node.
+
+After all the chunks have finished, you will need to run a
+postprocessing step on one node to merge all the results together:
+
+```sh
+rum_runner align --output sample123 --postprocess
+```
