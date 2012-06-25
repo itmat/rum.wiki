@@ -1,14 +1,19 @@
 Running a job on a cluster
 ==========================
 
-A RUM job is divided into three separate phases. In the first phase,
-*preprocessing*, we perform some checks on the input files of reads
-and split them up into subsets, or "chunks". In the second phase,
-*processing*, we align the reads to the genome and transcriptome. If
-the job is being run on a cluster, we can split this work up among the
-different nodes of the cluster. In the last phase, *postprocessing*,
-we merge the results from all the chunks together and create some
-reports.
+Certain parts of the RUM pipeline can be parallelized on a cluster in
+order to reduce the total running time. A RUM job is divided into
+three separate phases. In the first phase, *preprocessing*, we perform
+some checks on the input files of reads, and split them up into
+subsets, or "chunks", if we are running the job on a cluster. In the
+second phase, *processing*, we align the reads to the genome and
+transcriptome. Each chunk can be processed independently on a separate
+machine. In the last phase, *postprocessing*, we merge the results
+from all the chunks together and create some reports.
+
+We support the Sun Grid Engine architecture directly, but chances are
+you can probably run a RUM job in parallel on any cluster where you
+have access to a shell on all of the machines.
 
 Sun Grid Engine
 ---------------
@@ -41,7 +46,7 @@ If your cluster is not based on Sun Grid Engine, but is Linux-based,
 you can probably still use RUM to process the input in parallel on
 your cluster, but you will need to run the job in several steps.
 
-The first step is to split the input files into chunks, and then stop.
+The first step is to split the input files into chunks:
 
 ```sh
 rum_runner align         \
