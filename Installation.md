@@ -92,6 +92,10 @@ passing a `INSTALL_BASE=/some/path` option to the `perl Makefile.PL`.
 RUM should automatically find all of its perl modules if you
 install it in this manner.
 
+```
+perl Makefile.PL INSTALL_BASE=/some/path
+```
+
 _Note:_ Perl 5.8.x does not recognize the `INSTALL_BASE` option.
 In this case, it is better to put the source distribution in the
 desired installation directory, followed by `perl Makefile.PL && make`.
