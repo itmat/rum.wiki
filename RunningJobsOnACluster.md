@@ -13,12 +13,12 @@ from all the chunks together and create some reports.
 
 The general strategy for parallelizing a RUM job will follow these
 steps. First we run the preprocessing phase on one node to split the
-input into $n$ chunks. Then we run $n$ tasks in parallel to process
+input into *n* chunks. Then we run *n* tasks in parallel to process
 the chunks. We need to wait for the chunks to finish the processing
 phase, and then we run one postprocessing task on one node to gather
 all the results.
 
-We support the Sun Grid Engine architecture directly, but you can
+RUM supports the Sun Grid Engine architecture directly, but you can
 probably run a RUM job in parallel on any cluster where you have
 access to a shell on all of the machines. This document illustrates
 how to run a job in parallel on an SGE cluster and how to manually
