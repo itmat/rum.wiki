@@ -326,14 +326,60 @@ information on each junction, in spreadsheet (tab delimited) foramat.
             long_overlap_nu_reads: number of reads that align across the intron and do not align uniquely but have at least 8 bases on each side.
             short_overlap_nu_reads: number of reads that align across the intron and do not align uniquely and do not have at least 8 bases on each side. 
 
-    inferred_internal_exons.bed, novel_inferred_internal_exons_quantifications_NAME : These files give information on novel (unannotated) exons that are not in your gene model file but were inferred to exist from the data.
-        The bed file is formatted for the UCSC genome browser. 
+### inferred_internal_exons.bed
+### novel_inferred_internal_exons_quantifications_NAME
 
-    mapping_stats.txt, a file that gives a breakdown of what percentage of the reads mapped, and how many reads mapped to each chromosome
+These files give information on novel (unannotated) exons that are not
+in your gene model file but were inferred to exist from the data.  The
+bed file is formatted for the UCSC genome browser.
 
-    rum.log_master, a file that records how the parameters of the pipeline were set
+### mapping_stats.txt
 
-    rum.error-log, a file that records any erros the pipeline might have thrown, always check this file for every run. This file is updated as the run proceeds so you should keep an eye on it as the job is working. 
+A file that gives a breakdown of what percentage of the reads mapped,
+and how many reads mapped to each chromosome
 
-Once you have multiple lanes mapped, there is a script called 'featurequant2geneprofiles.pl' in the scripts directory that will create one spreadsheet of the normalized intensities with rows=genes and columns=samples. Run it without parameters to get the usage:
-> perl rum/bin/featurequant2geneprofiles.pl 
+### Log files
+
+RUM produces several different types of log files: debug-level and
+error-level logs for the master job, debug-level and error-level logs
+for each chunk (if you ran the job with `--chunks`), and the stdout
+output for each chunk.
+
+#### log/rum_errors.log
+
+Records any errors the pipeline might have thrown, always check this
+file for every run. This file is updated as the run proceeds so you
+should keep an eye on it as the job is working. Ideally this should be
+completely empty. If it is not empty, it may indicate a serious
+problem or it may be a minor problem that did not affect the actual
+results. If your job fails, this is the first place to look.
+
+#### log/rum_errors_CHUNK.log
+
+Errors from the individual chunks are logged here (if you ran the job
+with `--chunks`). If the main rum_errors.log file indicates that one
+or more chunks had errors, it would be a good idea to take a look at
+one or more of these log files. Again, if everything goes perfectly,
+these files should all be empty.
+
+#### log/rum.log
+
+Contains detailed messages about the progress of the job. It's
+probably not worth looking at the file unless something went wrong and
+you're trying to track down an issue.
+
+#### log/rum_CHUNK.log
+
+Contains details about an individual chunk.
+
+Creating gene profiles
+----------------------
+
+Once you have multiple lanes mapped, there is a script called
+'featurequant2geneprofiles.pl' in the scripts directory that will
+create one spreadsheet of the normalized intensities with rows=genes
+and columns=samples. Run it without parameters to get the usage: 
+
+```sh
+perl rum/bin/featurequant2geneprofiles.pl
+```
