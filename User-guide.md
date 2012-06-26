@@ -289,17 +289,32 @@ contained in RUM_Unique and RUM_NU and the original reads files
 (including quality scores if those are provided). The folowing tags
 are used:
 
-        IH:i:N means the read aligns to N locations
-        HI:i:N is the N-th alignment for this read
-        XO:A:F means the forward and reverse reads do not overlap
-        XO:A:T means the forward and reverse reads do overlap, 
+* IH:i:N means the read aligns to N locations
+* HI:i:N is the N-th alignment for this read
+* XO:A:F means the forward and reverse reads do not overlap
+* XO:A:T means the forward and reverse reads do overlap, 
 
-    Only the "N" is a variable in the above, the entry between colons is the "type": "i" means it's an "integer" and the "A" just means it's a printable character, in this case "T" for "true" or "F" for "false".
+Only the "N" is a variable in the above, the entry between colons is
+the "type": "i" means it's an "integer" and the "A" just means it's a
+printable character, in this case "T" for "true" or "F" for "false".
 
-    junctions_all.bed, junctions_all.rum, junctions_high-quality.bed : These files give information on junctions. The bed files can be directly uploaded to the UCSC browser.
-        The 'high quality' bed file has junctions that have known splice signals and are crossed by at least one uniquely mapping read with at least 8 bases on each side of the junction. The known junctions (those in your transcript database) are colored blue, the others are colored green. Junctions with non-canonical splice signals are colored slightly lighter. The score is the number of uniquely mapping reads crossing the junction with at least 8 bases on each side.
-        In the 'all' bed file, all junctions that were found are given. The score is the number of reads (uniquely mapping or not and any number of bases on either side) that crossed the junction. In the 'all' file, high quality junctions are colored blue and all others are colored red.
-        The '.rum' file has expanded information on each junction, in spreadsheet (tab delimited) foramat.
+### junctions_all.bed, junctions_all.rum, junctions_high-quality.bed
+
+These files give information on junctions. The bed files can be
+directly uploaded to the UCSC browser. The 'high quality' bed file has
+junctions that have known splice signals and are crossed by at least
+one uniquely mapping read with at least 8 bases on each side of the
+junction. The known junctions (those in your transcript database) are
+colored blue, the others are colored green. Junctions with
+non-canonical splice signals are colored slightly lighter. The score
+is the number of uniquely mapping reads crossing the junction with at
+least 8 bases on each side.  In the 'all' bed file, all junctions that
+were found are given. The score is the number of reads (uniquely
+mapping or not and any number of bases on either side) that crossed
+the junction. In the 'all' file, high quality junctions are colored
+blue and all others are colored red.  The '.rum' file has expanded
+information on each junction, in spreadsheet (tab delimited) foramat.
+
             intron: exact coordinates of the gap
             strand: the strand of the intron. If the data are strand specific, then the strand of the intron is deduced from the direction of the read. If the data are not strand specific, then it is deduced from the splice signal. If, however, the splice signal is ambiguous (e.g. AT-AT), then this field is given a period "."
             known : This is one if the intron is in the transcript annotation file, zero otherwise
