@@ -204,8 +204,12 @@ index corresponding to that organism. You can find more information
 about installing indexes above. 
 
 This will run it in one piece. To parallelize, you must be on a
-machine with multiple cores or access to cluster nodes via 'qsub'. If
-so, then you can raise the fourth parameter to be larger than one.
+machine with multiple cores or have access to multiple machines. To
+run in parallel on a single machine, simply add a `--chunks N` option,
+where N is the number of chunks to split the input into. If you are an
+a cluster, please take a look at [these
+instructions](wiki/Running-a-job-on-a-cluster) for running a job on a
+cluster.
 
 Unless you have processors or nodes left over, you should wait until
 it's completely done running one lane before doing another, each lane
