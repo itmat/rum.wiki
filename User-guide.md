@@ -208,7 +208,7 @@ machine with multiple cores or have access to multiple machines. To
 run in parallel on a single machine, simply add a `--chunks N` option,
 where N is the number of chunks to split the input into. If you are an
 a cluster, please take a look at [these
-instructions](wiki/Running-a-job-on-a-cluster) for running a job on a
+instructions](Running-a-job-on-a-cluster) for running a job on a
 cluster.
 
 Unless you have processors or nodes left over, you should wait until
