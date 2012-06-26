@@ -315,20 +315,20 @@ the junction. In the 'all' file, high quality junctions are colored
 blue and all others are colored red.  The '.rum' file has expanded
 information on each junction, in spreadsheet (tab delimited) foramat.
 
-* *intron*: exact coordinates of the gap
-* *strand*: the strand of the intron. If the data are strand specific,
+* **intron**: exact coordinates of the gap
+* **strand**: the strand of the intron. If the data are strand specific,
   then the strand of the intron is deduced from the direction of the
   read. If the data are not strand specific, then it is deduced from
   the splice signal. If, however, the splice signal is ambiguous
   (e.g. AT-AT), then this field is given a period "."
-* *known*: This is one if the intron is in the transcript annotation file, zero otherwise
-* *standard_splice_signal*: This is one if the splice signal is among the known splice signals: GTAG, GCAG, GCTG, GCAA, GCCG, GTTG, GTAA, ATAC, ATAG, ATAT.
-* *signal_not_canonical*: this is zero if the splice signal is GTAG, it is one otherwise.
-* *ambiguous*: This equals one if some number of initial bases of the intron could just as easily be the terminal bases of the exon. BLAT picks one, RUM will includes the other(s) and marks them all as ambiguous.
-* *long_overlap_unique_reads*: number of reads that align across the intron and align uniquely and with at least 8 bases on each side.
-* *short_overlap_unique_reads*: number of reads that align across the intron and align uniquely but do not have at least 8 bases on each side
-* *long_overlap_nu_reads*: number of reads that align across the intron and do not align uniquely but have at least 8 bases on each side.
-* *short_overlap_nu_reads*: number of reads that align across the intron and do not align uniquely and do not have at least 8 bases on each side. 
+* **known**: This is one if the intron is in the transcript annotation file, zero otherwise
+* **standard_splice_signal**: This is one if the splice signal is among the known splice signals: GTAG, GCAG, GCTG, GCAA, GCCG, GTTG, GTAA, ATAC, ATAG, ATAT.
+* **signal_not_canonical**: this is zero if the splice signal is GTAG, it is one otherwise.
+* **ambiguous**: This equals one if some number of initial bases of the intron could just as easily be the terminal bases of the exon. BLAT picks one, RUM will includes the other(s) and marks them all as ambiguous.
+* **long_overlap_unique_reads**: number of reads that align across the intron and align uniquely and with at least 8 bases on each side.
+* **short_overlap_unique_reads**: number of reads that align across the intron and align uniquely but do not have at least 8 bases on each side
+* **long_overlap_nu_reads**: number of reads that align across the intron and do not align uniquely but have at least 8 bases on each side.
+* **short_overlap_nu_reads**: number of reads that align across the intron and do not align uniquely and do not have at least 8 bases on each side. 
 
 ### inferred_internal_exons.bed
 ### novel_inferred_internal_exons_quantifications_NAME
