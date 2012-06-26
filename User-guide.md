@@ -173,3 +173,152 @@ After you've installed RUM and one or more indexes, please run
 `rum_runner help` to see usage information. Please also see the [main
 user guide](http://www.cbil.upenn.edu/RUM/userguide.php) for an
 explanation of the pipeline and the output files.
+
+We assume you installed to a directory named "rum" and your data is in
+a dicretory called "data/Lane1". The names of these directories is not
+important, but if you have multiple lanes, each must go in its own
+directory. For single end data execute the command shown below. The
+reads files can be fasta or fastq.
+
+```sh
+$RUM_HOME/bin/rum_runner align
+    --index $RUM_INDEXES/ORGANISM \
+    --output-dir data/Lane1       \
+    --name Lane1                  \
+    data/Lane1/reads.txt
+```
+
+For paired-end run as follows
+
+```sh
+$RUM_HOME/bin/rum_runner align
+    --index $RUM_INDEXES/ORGANISM \
+    --output-dir data/Lane1       \
+    --name Lane1                  \
+    data/Lane1/forwardreads.txt data/Lane1/reversereads.txt
+```
+
+Change "ORGANISM" to your specific organism. Note that you'll need an
+index corresponding to that organism. You can find more information
+about installing indexes above. 
+
+This will run it in one piece. To parallelize, you must be on a
+machine with multiple cores or access to cluster nodes via 'qsub'. If
+so, then you can raise the fourth parameter to be larger than one.
+
+Unless you have processors or nodes left over, you should wait until
+it's completely done running one lane before doing another, each lane
+can take many hours.
+
+The `--name Lane1` argument is a name that you might want to change to
+be more descriptive, however it must be all letters, numbers, dashes,
+underscores, periods, nothing else.
+
+Job status
+----------
+
+
+
+Getting help
+------------
+
+You can get the full usage information for RUM by running
+
+```sh
+$RUM_HOME/rum_runner help
+```
+
+A number of files of interest will be created, those are described
+below. In order to understand these files note that there are three
+kinds of reads:
+
+* Those that align to a unique location (unique mappers)
+* Those that align to multiple locations (non-unique mappers)
+*  Those that don't align anywhere (non-mappers). 
+
+### feature_quantifications_NAME
+
+This file gives the counts and normalized counts for all features
+(transcripts, exons, introns). A 'min' and 'max' value is given, the
+'min' value is based on the unique mappers only, the 'max' value is
+based on all mappers. The value is the number of fragments mapping to
+that feature divided by the length of the feature, by the number of
+reads that aligned, and by 109 (the so-called the 'RPKM' value). So as
+long as differential expression is reasonably well balanced between
+two samples, it should be meaningful to compare the RPKM values across
+them, even if there are different numbers of reads for each
+sample. Normalized intensities between different features of the same
+sample are also comparable, even if they have different lengths.
+
+### RUM_Unique.cov, RUM_NU.cov
+
+These are called coverage files -- strictly speaking they are bedgraph
+files. These give the depth of coverage at every location. These files
+are in zero-based start, one-based end coordinates so that it can be
+directly uploaded to the ucsc genome browser. UCSC accepts compressed
+files (zip and gzip), so you should probably compress all files before
+uploading, as they will upload faster. Note that files might be too
+big to upload even compressed - in this case you should use the
+"BigWig" format so that the file stays on your server and the browser
+only downloads what it needs in real time.
+
+### RUM_Unique, RUM_NU
+
+The unique and non-unique mappers, respectively.  These two files each
+give one alignment per line. Forward and reverse reads are merged into
+one line if their alignment overlaps, and their ID is given as a
+regular integer. Otherwise they are given in separate lines with the
+forward read ID indicated with an 'a' and the reverse read ID with a
+'b'. The forward read always comes first, even if it maps downstream
+of the reverse. Each line has five fields:
+
+1. The sequence number
+2. Chromosome
+3. Spans of the alignment in genome coordinates
+4. Strand ("+" or "-")
+5. The sequence of the alignment
+   * All sequence is plus strand
+   * Sequence has a colon ":" where there is a junction
+   * Sequence has a +XXX+ if XXX is an insertion, e.g. +AG+ means AG
+     inserted in the sequenced genome w.r.t. the reference
+
+### RUM.sam
+
+All alignments in SAM format. This one file has all the information
+contained in RUM_Unique and RUM_NU and the original reads files
+(including quality scores if those are provided). The folowing tags
+are used:
+
+        IH:i:N means the read aligns to N locations
+        HI:i:N is the N-th alignment for this read
+        XO:A:F means the forward and reverse reads do not overlap
+        XO:A:T means the forward and reverse reads do overlap, 
+
+    Only the "N" is a variable in the above, the entry between colons is the "type": "i" means it's an "integer" and the "A" just means it's a printable character, in this case "T" for "true" or "F" for "false".
+
+    junctions_all.bed, junctions_all.rum, junctions_high-quality.bed : These files give information on junctions. The bed files can be directly uploaded to the UCSC browser.
+        The 'high quality' bed file has junctions that have known splice signals and are crossed by at least one uniquely mapping read with at least 8 bases on each side of the junction. The known junctions (those in your transcript database) are colored blue, the others are colored green. Junctions with non-canonical splice signals are colored slightly lighter. The score is the number of uniquely mapping reads crossing the junction with at least 8 bases on each side.
+        In the 'all' bed file, all junctions that were found are given. The score is the number of reads (uniquely mapping or not and any number of bases on either side) that crossed the junction. In the 'all' file, high quality junctions are colored blue and all others are colored red.
+        The '.rum' file has expanded information on each junction, in spreadsheet (tab delimited) foramat.
+            intron: exact coordinates of the gap
+            strand: the strand of the intron. If the data are strand specific, then the strand of the intron is deduced from the direction of the read. If the data are not strand specific, then it is deduced from the splice signal. If, however, the splice signal is ambiguous (e.g. AT-AT), then this field is given a period "."
+            known : This is one if the intron is in the transcript annotation file, zero otherwise
+            standard_splice_signal : This is one if the splice signal is among the known splice signals: GTAG, GCAG, GCTG, GCAA, GCCG, GTTG, GTAA, ATAC, ATAG, ATAT.
+            signal_not_canonical: this is zero if the splice signal is GTAG, it is one otherwise.
+            ambiguous: This equals one if some number of initial bases of the intron could just as easily be the terminal bases of the exon. BLAT picks one, RUM will includes the other(s) and marks them all as ambiguous.
+            long_overlap_unique_reads: number of reads that align across the intron and align uniquely and with at least 8 bases on each side.
+            short_overlap_unique_reads: number of reads that align across the intron and align uniquely but do not have at least 8 bases on each side
+            long_overlap_nu_reads: number of reads that align across the intron and do not align uniquely but have at least 8 bases on each side.
+            short_overlap_nu_reads: number of reads that align across the intron and do not align uniquely and do not have at least 8 bases on each side. 
+
+    inferred_internal_exons.bed, novel_inferred_internal_exons_quantifications_NAME : These files give information on novel (unannotated) exons that are not in your gene model file but were inferred to exist from the data.
+        The bed file is formatted for the UCSC genome browser. 
+
+    mapping_stats.txt, a file that gives a breakdown of what percentage of the reads mapped, and how many reads mapped to each chromosome
+
+    rum.log_master, a file that records how the parameters of the pipeline were set
+
+    rum.error-log, a file that records any erros the pipeline might have thrown, always check this file for every run. This file is updated as the run proceeds so you should keep an eye on it as the job is working. 
+
+Once you have multiple lanes mapped, there is a script called 'featurequant2geneprofiles.pl' in the scripts directory that will create one spreadsheet of the normalized intensities with rows=genes and columns=samples. Run it without parameters to get the usage:
+> perl rum/bin/featurequant2geneprofiles.pl 
