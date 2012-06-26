@@ -217,7 +217,40 @@ underscores, periods, nothing else.
 Job status
 ----------
 
+After you start a job, you can check on its status by running
 
+```sh
+$RUM_HOME/bin/rum_runner status -o OUTPUT_DIR
+```
+
+This will print a short report showing which steps of the pipeline
+have been completed. Please see `rum_runner help status` for more
+information.
+
+Killing a job
+-------------
+
+If you need to kill a job for some reason, use
+
+```sh
+$RUM_HOME/bin/rum_runner kill -o OUTPUT_DIR
+```
+
+Please see `rum_runner help kill` for more information.
+
+Cleaning up
+-----------
+
+By default, RUM should remove all of the intermediate and temporary
+files it creates. However, if it encounters any errors during the run,
+it may leave some files around in order to help with debugging. To
+clean those files up, you can run
+
+```sh
+$RUM_HOME/bin/rum_runner clean -o OUTPUT_DIR
+```
+
+Please see `rum_runner help clean` for more information.
 
 Getting help
 ------------
@@ -227,6 +260,9 @@ You can get the full usage information for RUM by running
 ```sh
 $RUM_HOME/rum_runner help
 ```
+
+Output files
+------------
 
 A number of files of interest will be created, those are described
 below. In order to understand these files note that there are three
