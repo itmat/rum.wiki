@@ -174,6 +174,8 @@ After you've installed RUM and one or more indexes, please run
 user guide](http://www.cbil.upenn.edu/RUM/userguide.php) for an
 explanation of the pipeline and the output files.
 
+### Aligning reads
+
 We assume you installed to a directory named "rum" and your data is in
 a dicretory called "data/Lane1". The names of these directories is not
 important, but if you have multiple lanes, each must go in its own
@@ -214,8 +216,7 @@ The `--name Lane1` argument is a name that you might want to change to
 be more descriptive, however it must be all letters, numbers, dashes,
 underscores, periods, nothing else.
 
-Job status
-----------
+### Checking a job's status
 
 After you start a job, you can check on its status by running
 
@@ -227,8 +228,7 @@ This will print a short report showing which steps of the pipeline
 have been completed. Please see `rum_runner help status` for more
 information.
 
-Killing a job
--------------
+### Killing a job
 
 If you need to kill a job for some reason, use
 
@@ -238,8 +238,7 @@ $RUM_HOME/bin/rum_runner kill -o OUTPUT_DIR
 
 Please see `rum_runner help kill` for more information.
 
-Cleaning up
------------
+### Cleaning up
 
 By default, RUM should remove all of the intermediate and temporary
 files it creates. However, if it encounters any errors during the run,
@@ -251,15 +250,6 @@ $RUM_HOME/bin/rum_runner clean -o OUTPUT_DIR
 ```
 
 Please see `rum_runner help clean` for more information.
-
-Getting help
-------------
-
-You can get the full usage information for RUM by running
-
-```sh
-$RUM_HOME/rum_runner help
-```
 
 Output files
 ------------
