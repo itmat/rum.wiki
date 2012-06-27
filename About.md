@@ -53,13 +53,13 @@ Please email *Gregory Grant* with any questions/comments: [ggrant@pcbi.upenn.edu
 Credits
 -------
 
-Gregory R. Grant<sup>1,2,4</sup>, Michael Farkas3, Angel Pizarro2, Nicholas Lahens5, Jonathan Schug, Brian Brunk1, Christian J. Stoeckert Jr1,4, John B. Hogenesch1,2,5 and Eric A. Pierce3
+Gregory R. Grant<sup>1,2,4<sup>, Michael Farkas<sup>3</sup>, Angel Pizarro<sup>2</sup>, Nicholas Lahens<sup>5</sup>, Jonathan Schug, Brian Brunk<sup>1</sup>, Christian J. Stoeckert Jr<sup>1,4</sup>, John B. Hogenesch<sup>1,2,5</sup> and Eric A. Pierce<sup>3</sup>
 
-    Penn Center for Bioinformatics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
-    Institute for Translational Medicine and Therapeutics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
-    F.M. Kirby Center for Molecular Ophthalmology, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
-    Department of Genetics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
-    Department of Pharmacology, University of Pennsylvania School of Medicine, Philadelphia, PA 19104 
+1. Penn Center for Bioinformatics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
+2. Institute for Translational Medicine and Therapeutics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
+3. F.M. Kirby Center for Molecular Ophthalmology, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
+4. Department of Genetics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
+5. Department of Pharmacology, University of Pennsylvania School of Medicine, Philadelphia, PA 19104 
 
 ------------------------------------------------------------------------------
 
