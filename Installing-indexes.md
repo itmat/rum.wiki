@@ -1,9 +1,24 @@
 Installing Indexes
-------------------
+==================
 
 After you've [installed rum](Installing-RUM), you'll need to either
 install or create indexes for any organisms that you want to map
-against. We currently have the following indexes available:
+against.
+
+A RUM index contains these files:
+
+* Bowtie index for the genome
+* Bowtie index for the transcriptome
+* The full genome as a FASTA file
+* Gene annotations
+* A configuration file that specifies some additional attributes
+
+Each organism's index will be stored in a separate directory, and
+you'll want a parent directory to contain all of your indexes. Note
+that indexes can be rather large -- the latest index for the human
+genome (hg19) requires XGB of disk space.
+
+We currently have the following indexes available:
 
 * _Homo sapiens_ (build hg19) (**human**)
 * _Homo sapiens_ (build hg18) (**human**)
@@ -23,13 +38,15 @@ against. We currently have the following indexes available:
 * _Plasmodium falciparum_ (build 06-2010) (**malaria parasite**)
 * _Arabidopsis thaliana_ (build TAIR10) (**arabadopsis**)
 
-If the index you need is in this list, please see below for
-instructions on installing it. Otherwise, you'll need to [create your
-own index](Creating-indexes).
+If the index you need is not in this list you can either [create your
+own index](Creating-indexes), or [write us](ggrant@pcbi.upenn.edu) and
+we may be able to help.
 
-By default it will install indexes in the location where you
-installed RUM itself, but you can use the `--prefix` option to tell it
-to install indexes somewhere else:
+You can install an index from the list above using the interactive
+`rum_indexes` script, which comes with the RUM installation.  By
+default it will install indexes in the location where you installed
+RUM itself, but you can use the `--prefix` option to tell it to
+install indexes somewhere else:
 
 ```sh
 # Install them where you installed rum
@@ -39,17 +56,9 @@ rum_indexes
 rum_indexes --prefix ~/rum-indexes
 ```
 
-Note that you will need a lot of available disk space in order to
-install indexes.
-
-At the moment the following indexes are available:
-
-
-We will be expanding this list regularly. If you require a different
-organism, instructions are given
-[here](https://github.com/PGFI/rum/blob/master/doc/indexing.pod) to
-build your own custom indexes. Or write us, we may be able to provide
-it.
+The script will show you the list of indexes and prompt you for the
+ones to install. You can do some other index maintenance tasks using
+`rum_indexes`; please see `rum_indexes --help` for more information.
 
 ------------------------------------------------------------------------------
 
