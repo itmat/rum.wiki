@@ -2,7 +2,8 @@
 
  <img style="float:right;" src="http://www.cbil.upenn.edu/RUM/RUMPC2_small2.gif" class="float: right"></img>
 
-Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapper (RUM).
+Welcome, gentle user. These pages describe the RNA-Seq Unified Mapper
+(RUM). We recommend reading them roughly in the order listed here.
 
 ## User guide
 
@@ -15,6 +16,9 @@ Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapp
 7. [AWS via StarCluster](wiki/StarCluster) (optional)
 
 ## Developer guide
+
+If you make changes to RUM, you'll want to take a look at these
+pointers:
 
 * [Developer guide](wiki/Developer-Guide)
 
