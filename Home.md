@@ -6,9 +6,9 @@ Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapp
 
 ## About
 
-* [Installing RUM]
-* [Installing indexes]
-* [User guide]
+* [Installing RUM](wiki/Installing-RUM)
+* [Installing indexes](wiki/Installing-indexes)
+* [User guide](wiki/User-guide)
 * [Running a job on a cluster](wiki/Running-a-job-on-a-cluster)
 * [AWS via StarCluster](wiki/StarCluster)
 * [Developer guide](wiki/Developer-Guide)
