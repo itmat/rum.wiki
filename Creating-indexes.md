@@ -36,7 +36,7 @@ The downloads link is on the left of the home page, find the species
 and hit the "Full data set" and get the file with the genome sequence,
 unmasked, sometimes it's called chromFA.tar.gz, or something like
 that. When you unpack it, it may be in many pieces, possibly
-distributed into subdirectories. You must concatenate them all
+distributed into sub-directories. You must concatenate them all
 together into one file and name that file NAME_genome.txt (where
 "NAME" is defined below). The file name MUST end in 'txt' not
 'fa'. After that proceed with the instructions to get the gene models
@@ -44,7 +44,7 @@ file(s) using the table browser.
 
 ### Downloading the genome sequence using the table browser
 
-If you do not opt to get the fasta files from the download page, then
+If you do not opt to get the FASTA files from the download page, then
 use the following instructions:
 
 1. Go to UCSC's main page (http://genome.ucsc.edu/), choose the organism and
@@ -82,7 +82,7 @@ assembly.
         file type returned: gzip
 
     where "NAME" should be replaced by something that identifies your
-    name/assembly, eg mm9.  Just use alphanumeric, dashes, periods in
+    name/assembly, e.g. mm9.  Just use alphanumeric, dashes, periods in
     NAME, do not use underscores.  The scripts below won't work unless
     you follow this naming convention exactly.  Note the suffix must
     be '.txt' not '.fa'
@@ -137,7 +137,7 @@ Note that you will need to supply the full path to the
 create_indexes_from_ucsc.pl script, which is available in the 'bin'
 directory of the RUM distribution. This is a master script that runs a
 bunch of other scripts including bowtie-build. You will need a fair
-amount of RAM to do this, 10Gb was sufficient for Human.
+amount of RAM to do this, 10GB was sufficient for Human.
 
 This will create a directory called $NAME (where NAME is the prefix of
 the files you provided as command line arguments) and put all of the
@@ -165,7 +165,7 @@ Your organism is available on the ensembl website
 -------------------------------------------------
 
 Go to ensembl.org and find your species. Note that the default site is
-for vertibrates, there are currently five sites for different
+for vertebrates, there are currently five sites for different
 kingdoms:
 
 * http://www.ensembl.org/
@@ -185,7 +185,7 @@ example for the fungus aspergillus nidulans we would get this file:
 
     Aspergillus_nidulans.CADRE2.dna.toplevel.fa.gz
 
-gunzip the file and it should be a fasta file of the complete genome.
+gunzip the file and it should be a FASTA file of the complete genome.
 
 Rename the file to be: NAME_genome.txt where "NAME" should be replaced
 by something that identifies your name/assembly, e.g.mouse-mm9. Just
@@ -196,21 +196,21 @@ exactly. Note the suffix must be '.txt' not '.fa'.
 Now go back to the big table of links on the FTP page and click the
 "GTF" link for your species.
 
-Download and gunzip the gtf file.
+Download and gunzip the GTF file.
 
 Now make sure all the scripts and the two data files you just
 downloaded are in the same directory. Run the following:
 
-    perl create_indexes_from_ensembl.pl NAME_genome.txt <gtf>
+    perl create_indexes_from_ensembl.pl NAME_genome.txt <GTF>
 
-Where <gtf> is the name of the gtf file you downloaded, and NAME is the name you
+Where <GTF> is the name of the GTF file you downloaded, and NAME is the name you
 have chosen above.
 
 Note that you will need to supply the full path to the
 create_indexes_from_ucsc.pl script, which is available in the 'bin'
 directory of the RUM distribution. This is a master script that runs a
 bunch of other scripts including bowtie-build. You will need a fair
-amount of RAM to do this, 10Gb was sufficient for Human.
+amount of RAM to do this, 10GB was sufficient for Human.
 
 This will create a directory called $NAME (where NAME is the prefix of
 the files you provided as command line arguments) and put all of the
@@ -244,14 +244,14 @@ If your organism is not available through UCSC, you must create by
 hand the files described below, and then run some (supplied) parsing
 scripts.Be careful to follow the specifications exactly.
 
-1.  A fasta file of genome sequence with one entry per
-    chromosome/contig/scaffold. The fasta def lines should give simple
+1.  A FASTA file of genome sequence with one entry per
+    chromosome/contig/scaffold. The FASTA def lines should give simple
     chromosome/contig/scaffold names.Stick to alphanumeric characters,
     underscores, periods, dashes.You might get away with other
     characters but definitely do not use colons, quotes or
     whitespace.Use the forward (plus) strand sequence, all bases
     should be upper case A, C, G, T or N.The first base of each entry
-    will be considered be cooordinate number 1 of the
+    will be considered be coordinate number 1 of the
     chromosome/contig/scaffold. Call this file NAME_genome.txt, where
     "NAME" should be replaced by something that identifies your
     name/assembly, e.g.mouse-mm9. Just use alphanumeric, dashes,
@@ -261,7 +261,7 @@ scripts.Be careful to follow the specifications exactly.
 
 2.  A file (or files) of transcript models. Keep the name(s) of these
     files simple, like refseq.txt. A transcript model file has one row for
-    each transcript, with each row havin five tab delimited colums:
+    each transcript, with each row having five tab delimited columns:
 
     **name**: The name of the transcript.Keep it relatively simple,
     use just alphanumeric, underscores, dashes and periods.Names don't
@@ -269,7 +269,7 @@ scripts.Be careful to follow the specifications exactly.
     by adding numbers to ones that are equal.
 
     **chrom** The name of the chromosome/contig/scaffold the
-    transcript is on Names should match those in the genome fasta
+    transcript is on Names should match those in the genome FASTA
     file.
 
     **strand** The strand, + or -.
@@ -292,7 +292,7 @@ scripts.Be careful to follow the specifications exactly.
     even if they have different names, the scripts will merge them
     into one and merge the names.Basically, in your gene models files,
     different transcripts can have the same name and one transcript
-    can have serveral different names, even in the same file.All you
+    can have several different names, even in the same file. All you
     need to worry about is getting each file formatted exactly as
     described above.
 
@@ -314,7 +314,7 @@ Note that you will need to supply the full path to the
 create_indexes_from_ucsc.pl script, which is available in the 'bin'
 directory of the RUM distribution. This is a master script that runs a
 bunch of other scripts including bowtie-build. You will need a fair
-amount of RAM to do this, 10Gb was sufficient for Human.
+amount of RAM to do this, 10GB was sufficient for Human.
 
 This will create a directory called $NAME (where NAME is the prefix of
 the files you provided as command line arguments) and put all of the

@@ -16,7 +16,7 @@ A RUM index contains these files:
 Each organism's index will be stored in a separate directory, and
 you'll want a parent directory to contain all of your indexes. Note
 that indexes can be rather large -- the latest index for the human
-genome (hg19) requires XGB of disk space.
+genome (hg19) requires about 6.3 GB of disk space.
 
 We currently have the following indexes available:
 

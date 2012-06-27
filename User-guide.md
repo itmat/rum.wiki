@@ -21,8 +21,8 @@ clash.
 
 Let's assume your data is in a directory called "data/Lane1" and your
 indexes are in "$RUM_INDEXES".  For single end data, you would
-execute the command shown below. The reads files can be fasta or
-fastq.
+execute the command shown below. The reads files can be FASTA or
+FASTQ.
 
 ```sh
 rum_runner align
@@ -158,7 +158,7 @@ of the reverse. Each line has five fields:
 
 All alignments in SAM format. This one file has all the information
 contained in RUM_Unique and RUM_NU and the original reads files
-(including quality scores if those are provided). The folowing tags
+(including quality scores if those are provided). The following tags
 are used:
 
 * IH:i:N means the read aligns to N locations
@@ -185,7 +185,7 @@ were found are given. The score is the number of reads (uniquely
 mapping or not and any number of bases on either side) that crossed
 the junction. In the 'all' file, high quality junctions are colored
 blue and all others are colored red.  The '.rum' file has expanded
-information on each junction, in spreadsheet (tab delimited) foramat.
+information on each junction, in spreadsheet (tab delimited) format.
 
 * **intron**: exact coordinates of the gap
 * **strand**: the strand of the intron. If the data are strand specific,

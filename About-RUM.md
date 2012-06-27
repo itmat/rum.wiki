@@ -24,7 +24,7 @@ Restrictions
 
 RUM is freely available to academics and non-profit
 organizations. However since RUM uses BLAT, users from industry must
-first obtain a licence for BLAT from the Kent Informatics Website.
+first obtain a license for BLAT from the Kent Informatics Website.
 
 The RUM pipeline
 ----------------

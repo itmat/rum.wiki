@@ -18,8 +18,8 @@ paired-end, expect to use about 100-200 GB disk space.
 
 #### Autodie
 
-You will now need the `autodie` Perl module. If you are using perl >=
-5.10, this should already be installed. If not, you may neet to
+You will now need the `autodie` Perl module. If you are using Perl >=
+5.10, this should already be installed. If not, you may need to
 install it. You should be able to install it very quickly by running:
 
 ```sh
@@ -53,7 +53,7 @@ module installation process:
 
 ```sh
 # Assuming that you are in the root directory of RUM
-perl Makefile.PL
+Perl Makefile.PL
 make
 make test # (optional, takes a couple minutes)
 ```
@@ -66,7 +66,7 @@ make install # (may need sudo)
 
 You can also install RUM system wide in a non-standard location  by
 passing a `INSTALL_BASE=/some/path` option to the `perl Makefile.PL`.
-RUM should automatically find all of its perl modules if you
+RUM should automatically find all of its Perl modules if you
 install it in this manner.
 
 ```
