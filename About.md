@@ -50,6 +50,17 @@ Contact
 
 Please email *Gregory Grant* with any questions/comments: [ggrant@pcbi.upenn.edu](ggrant@pcbi.upenn.edu).
 
+Credits
+-------
+
+Gregory R. Grant<sup>1,2,4</sup>, Michael Farkas3, Angel Pizarro2, Nicholas Lahens5, Jonathan Schug, Brian Brunk1, Christian J. Stoeckert Jr1,4, John B. Hogenesch1,2,5 and Eric A. Pierce3
+
+    Penn Center for Bioinformatics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
+    Institute for Translational Medicine and Therapeutics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
+    F.M. Kirby Center for Molecular Ophthalmology, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
+    Department of Genetics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
+    Department of Pharmacology, University of Pennsylvania School of Medicine, Philadelphia, PA 19104 
+
 ------------------------------------------------------------------------------
 
 Next: [installing RUM](Installing-RUM)
