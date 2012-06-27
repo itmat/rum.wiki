@@ -62,4 +62,4 @@ ones to install. You can do some other index maintenance tasks using
 
 ------------------------------------------------------------------------------
 
-Next: [Creating indexes](Creating-indexes) or [running RUM](User-Guide)
+Next: [Creating indexes](Creating-indexes) or [running RUM](Running-RUM)
