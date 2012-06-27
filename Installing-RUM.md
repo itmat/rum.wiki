@@ -76,7 +76,19 @@ perl Makefile.PL INSTALL_BASE=/some/path
 _Note:_ Perl 5.8.x does not recognize the `INSTALL_BASE` option.
 In this case, it is better to put the source distribution in the
 desired installation directory, followed by `perl Makefile.PL && make`.
-This will set the proper include paths for RUM libraries and scripts.
+This will set the proper include paths for RUM libraries and scripts. For example, if you wanted to install RUM to `/opt/rum` and be able to run `/opt/rum/bin/rum_runner`, then you would do the following:
+
+```sh
+cd /opt
+wget https://github.com/downloads/PGFI/rum/RUM-Pipeline-v2.0.1.tar.gz
+tar -xvzf RUM-Pipeline-v2.0.1.tar.gz
+mv RUM-Pipeline-v2.0.1 rum
+cd rum
+perl Makefile.PL
+make
+make test # optional
+```
+
 
 ------------------------------------------------------------------------------
 
