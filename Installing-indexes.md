@@ -1,23 +1,9 @@
 Installing Indexes
 ------------------
 
-Then you should use the `rum_indexes` program to install one or more
-indexes. By default it will install indexes in the location where you
-installed RUM itself, but you can use the `--prefix` option to tell it
-to install indexes somewhere else:
-
-```sh
-# Install them where you installed rum
-rum_indexes
-
-# Install them in ~/rum-indexes
-rum_indexes --prefix ~/rum-indexes
-```
-
-Note that you will need a lot of available disk space in order to
-install indexes.
-
-At the moment the following indexes are available:
+After you've [installed rum](Installing-RUM), you'll need to either
+install or create indexes for any organisms that you want to map
+against. We currently have the following indexes available:
 
 * _Homo sapiens_ (build hg19) (**human**)
 * _Homo sapiens_ (build hg18) (**human**)
@@ -36,6 +22,28 @@ At the moment the following indexes are available:
 * _Gallus gallus_ (build galGal3) (**chicken**)
 * _Plasmodium falciparum_ (build 06-2010) (**malaria parasite**)
 * _Arabidopsis thaliana_ (build TAIR10) (**arabadopsis**)
+
+If the index you need is in this list, please see below for
+instructions on installing it. Otherwise, you'll need to [create your
+own index](Creating-indexes.md).
+
+By default it will install indexes in the location where you
+installed RUM itself, but you can use the `--prefix` option to tell it
+to install indexes somewhere else:
+
+```sh
+# Install them where you installed rum
+rum_indexes
+
+# Install them in ~/rum-indexes
+rum_indexes --prefix ~/rum-indexes
+```
+
+Note that you will need a lot of available disk space in order to
+install indexes.
+
+At the moment the following indexes are available:
+
 
 We will be expanding this list regularly. If you require a different
 organism, instructions are given
