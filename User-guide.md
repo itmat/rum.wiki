@@ -1,20 +1,31 @@
-RUM User Guide
-==============
+Running RUM
+===========
 
-After you've installed RUM and one or more indexes, please run
-`rum_runner help` to see usage information. The sections below cover
-the most common use cases.
+This page covers some common use cases for running RUM. Note that you
+can get detailed help by running `rum_runner help`. All these examples
+assume you have installed RUM system-wide or have added the `bin`
+directory that contains `rum_runner` to your PATH.
+
+RUM will create several output files and many intermediate temporary
+files. When you run `rum_runner`, you will need to specify an output
+directory for these files. Once you've started a job running in an
+output directory, you can run other RUM operations like checking the
+job status or killing the job just by specifying the output directory
+(more details below). You can only use an output directory to contain
+the results of mapping one set of input reads. If you have multiple
+samples and you want to map them separately, please use a different
+output directory for each one, or else the output file names will
+clash.
 
 ### Aligning reads
 
-We assume you installed to a directory named "rum" and your data is in
-a dicretory called "data/Lane1". The names of these directories is not
-important, but if you have multiple lanes, each must go in its own
-directory. For single end data execute the command shown below. The
-reads files can be fasta or fastq.
+Let's assume your data is in a directory called "data/Lane1" and your
+indexes are in "$RUM_INDEXES".  For single end data, you would
+execute the command shown below. The reads files can be fasta or
+fastq.
 
 ```sh
-$RUM_HOME/bin/rum_runner align
+rum_runner align
     --index $RUM_INDEXES/ORGANISM \
     --output-dir data/Lane1       \
     --name Lane1                  \
@@ -24,7 +35,7 @@ $RUM_HOME/bin/rum_runner align
 For paired-end run as follows
 
 ```sh
-$RUM_HOME/bin/rum_runner align
+rum_runner align
     --index $RUM_INDEXES/ORGANISM \
     --output-dir data/Lane1       \
     --name Lane1                  \
@@ -33,18 +44,18 @@ $RUM_HOME/bin/rum_runner align
 
 Change "ORGANISM" to your specific organism. Note that you'll need an
 index corresponding to that organism. You can find more information
-about installing indexes above. 
+about installing indexes [here](Installing-indexes). 
 
-This will run it in one piece. To parallelize, you must be on a
-machine with multiple cores or have access to multiple machines. To
-run in parallel on a single machine, simply add a `--chunks N` option,
-where N is the number of chunks to split the input into. If you are an
-a cluster, please take a look at [these
+This will run the entire alignment job in one piece. To parallelize,
+you must be on a machine with multiple cores or have access to
+multiple machines. To run in parallel on a single machine, simply add
+a `--chunks N` option, where N is the number of chunks to split the
+input into. If you are an a cluster, please take a look at [these
 instructions](Running-a-job-on-a-cluster) for running a job on a
 cluster.
 
 Unless you have processors or nodes left over, you should wait until
-it's completely done running one lane before doing another, each lane
+it's completely done, running one lane before doing another. Each lane
 can take many hours.
 
 The `--name Lane1` argument is a name that you might want to change to
