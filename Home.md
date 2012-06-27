@@ -6,13 +6,13 @@ Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapp
 
 ## User guide
 
-* [About RUM](wiki/About-RUM)
-* [Installing RUM](wiki/Installing-RUM)
-* [Installing indexes](wiki/Installing-indexes)
-* [Creating indexes](wiki/Creating-indexes)
-* [Running RUM](wiki/User-guide)
-* [Parallelizing a job](wiki/Running-a-job-on-a-cluster)
-* [AWS via StarCluster](wiki/StarCluster)
+1. [About RUM](wiki/About-RUM)
+2. [Installing RUM](wiki/Installing-RUM)
+3. [Installing indexes](wiki/Installing-indexes)
+4. [Creating indexes](wiki/Creating-indexes)
+5. [Running RUM](wiki/User-guide)
+6. [Parallelizing a job](wiki/Running-a-job-on-a-cluster)
+7. [AWS via StarCluster](wiki/StarCluster)
 
 ## Developer guide
 
