@@ -5,6 +5,11 @@
 Welcome, gentle user. These pages describe the RNA-Seq Unified Mapper
 (RUM). We recommend reading them roughly in the order listed here.
 
+You can find the latest version of RUM at our [downloads
+page](downloads). If you find any issues or have any feature requests,
+please enter them into our [issues list](issues). We would really
+appreciate your feedback.
+
 ## User guide
 
 1. [About RUM](wiki/About-RUM)
