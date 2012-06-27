@@ -53,7 +53,7 @@ Please email *Gregory Grant* with any questions/comments: [ggrant@pcbi.upenn.edu
 Credits
 -------
 
-Gregory R. Grant<sup>1,2,4<sup>, Michael Farkas<sup>3</sup>, Angel Pizarro<sup>2</sup>, Nicholas Lahens<sup>5</sup>, Jonathan Schug, Brian Brunk<sup>1</sup>, Christian J. Stoeckert Jr<sup>1,4</sup>, John B. Hogenesch<sup>1,2,5</sup> and Eric A. Pierce<sup>3</sup>
+Gregory R. Grant<sup>1,2,4</sup>, Michael Farkas<sup>3</sup>, Angel Pizarro<sup>2</sup>, Nicholas Lahens<sup>5</sup>, Jonathan Schug, Brian Brunk<sup>1</sup>, Christian J. Stoeckert Jr<sup>1,4</sup>, John B. Hogenesch<sup>1,2,5</sup> and Eric A. Pierce<sup>3</sup>
 
 1. Penn Center for Bioinformatics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
 2. Institute for Translational Medicine and Therapeutics, University of Pennsylvania School of Medicine, Philadelphia, PA 19104
