@@ -1,11 +1,11 @@
 Installing Indexes
 ==================
 
-After you've [installed rum](Installing-RUM), you'll need to either
+After you've [installed RUM](Installing-RUM), you'll need to either
 install or create indexes for any organisms that you want to map
 against.
 
-A RUM index contains these files:
+A RUM index provides several things:
 
 * Bowtie index for the genome
 * Bowtie index for the transcriptome

@@ -8,10 +8,10 @@ System Requirements
 
 RUM should work anywhere you have most of the standard Unix
 command-line tools, Perl, and can get the blat, bowtie and mdust
-binaries to execute; however we haven't tested it on every
-platform. Unless you have a relatively small genome, then you'll
+binaries to execute, however we haven't tested it on every
+platform. Unless you have a relatively small genome, you'll
 probably need a 64 bit machine. For the human or mouse genome this
-will definitely be necessary. For a lane of 20 million 100 bp reads,
+will definitely be necessary. For a lane of 20 million 100 base-pair reads,
 paired-end, expect to use about 100-200 GB disk space.
 
 ### Third-Party Perl Modules
@@ -80,7 +80,7 @@ This will set the proper include paths for RUM libraries and scripts.
 
 ------------------------------------------------------------------------------
 
-Next: [installing indexes](Installing-indexes).
+Next: [Installing indexes](Installing-indexes)
 
 
 

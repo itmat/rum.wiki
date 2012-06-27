@@ -12,7 +12,7 @@ and microarray probe mapping.*
 *RUM also has a strand specific mode.*
 
 *RUM is highly configurable, however it does not require fussing over
-options, the defaults generally give good results.*
+options -- the defaults generally give good results.*
 
 Publication
 -----------
@@ -23,7 +23,7 @@ Restrictions
 ------------
 
 RUM is freely available to academics and non-profit
-organizations. However since RUM uses BLAT, users from industry must
+organizations. However, since RUM uses BLAT, users from industry must
 first obtain a license for BLAT from the Kent Informatics Website.
 
 The RUM pipeline
@@ -49,7 +49,7 @@ guide.
 Contact
 -------
 
-Please email *Gregory Grant* with any questions/comments: [ggrant@pcbi.upenn.edu](ggrant@pcbi.upenn.edu).
+Please email *Gregory Grant* with any questions or comments: [ggrant@pcbi.upenn.edu](ggrant@pcbi.upenn.edu).
 
 Credits
 -------
@@ -67,4 +67,4 @@ Gregory R. Grant<sup>1,2,4</sup>, Michael Farkas<sup>3</sup>, Angel Pizarro<sup>
 
 ------------------------------------------------------------------------------
 
-Next: [installing RUM](Installing-RUM)
+Next: [Installing RUM](Installing-RUM)

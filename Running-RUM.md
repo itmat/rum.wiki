@@ -67,7 +67,7 @@ underscores, periods, nothing else.
 After you start a job, you can check on its status by running
 
 ```sh
-$RUM_HOME/bin/rum_runner status -o OUTPUT_DIR
+rum_runner status -o OUTPUT_DIR
 ```
 
 This will print a short report showing which steps of the pipeline
@@ -79,7 +79,7 @@ information.
 If you need to kill a job for some reason, use
 
 ```sh
-$RUM_HOME/bin/rum_runner kill -o OUTPUT_DIR
+rum_runner kill -o OUTPUT_DIR
 ```
 
 Please see `rum_runner help kill` for more information.
@@ -92,7 +92,7 @@ it may leave some files around in order to help with debugging. To
 clean those files up, you can run
 
 ```sh
-$RUM_HOME/bin/rum_runner clean -o OUTPUT_DIR
+rum_runner clean -o OUTPUT_DIR
 ```
 
 Please see `rum_runner help clean` for more information.
