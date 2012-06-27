@@ -337,3 +337,7 @@ provide the directory location with the B<--index-dir> or B<-i>
 option:
 
     rum_runner -i ~/rum_indexes/hg19 ...
+
+------------------------------------------------------------------------------
+
+Next: [Running RUM](User-Guide)
