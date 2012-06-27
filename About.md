@@ -54,9 +54,13 @@ Credits
 -------
 
 <img style="float:left" src="http://www.cbil.upenn.edu/RUM/penn_logo.jpg"></img>
+
 <img style="float:left" src="http://www.cbil.upenn.edu/RUM/kirby_icon.jpg"></img>
+
 <img style="float:left" src="http://www.cbil.upenn.edu/RUM/pcbiLogo.gif"></img>
+
 <img style="float:left" src="http://www.cbil.upenn.edu/RUM/bckgrd_itmat_logo.png"></img>
+
 <img style="float:left" src="http://www.cbil.upenn.edu/RUM/eupathdb_icon.jpg"></img>
 
 
