@@ -43,11 +43,6 @@ organism, instructions are given
 build your own custom indexes. Or write us, we may be able to provide
 it.
 
-Running RUM
------------
+------------------------------------------------------------------------------
 
-After you've installed RUM and one or more indexes, please run
-`rum_runner help` to see usage information. Please also see the [main
-user guide](http://www.cbil.upenn.edu/RUM/userguide.php) for an
-explanation of the pipeline and the output files.
-
+Next: [Running RUM](User-Guide)
