@@ -13,7 +13,7 @@ Welcome, gentle user. These pages describe the RNA-Seq Unified Mapper
 4. [Creating indexes](wiki/Creating-indexes) (optional)
 5. [Running RUM](wiki/Running-RUM)
 6. [Running RUM on a cluster](wiki/Running-a-job-on-a-cluster) (optional)
-7. [AWS via StarCluster](wiki/StarCluster) (optional)
+7. [Running RUM on AWS (via StarCluster)](wiki/StarCluster) (optional)
 
 ## Developer guide
 
