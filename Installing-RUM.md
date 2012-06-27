@@ -76,16 +76,9 @@ In this case, it is better to put the source distribution in the
 desired installation directory, followed by `perl Makefile.PL && make`.
 This will set the proper include paths for RUM libraries and scripts.
 
-Installing Indexes
-------------------
+------------------------------------------------------------------------------
 
-Now that you've installed the RUM code, you will need to [install
-indexes](Installing-indexes).
+Next: [installing indexes](Installing-indexes).
 
-Restrictions
-------------
 
-RUM is freely available to academics and non-profit
-organizations. However since RUM uses BLAT, users from industry must
-first obtain a licence for BLAT from the Kent Informatics Website.
 

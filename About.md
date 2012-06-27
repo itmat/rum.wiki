@@ -45,4 +45,6 @@ described in more detail below.
 
 ![RUM workflow](http://www.cbil.upenn.edu/RUM/workflow_new1_noicon_small.jpg)
 
+------------------------------------------------------------------------------
 
+Next: [installing RUM](Installing-RUM)
