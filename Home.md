@@ -6,6 +6,7 @@ Welcome gentle user. Herein lies documentation on using the RNA-Seq Unified Mapp
 
 ## About
 
+* [About RUM](wiki/About-RUM)
 * [Installing RUM](wiki/Installing-RUM)
 * [Installing indexes](wiki/Installing-indexes)
 * [User guide](wiki/User-guide)
