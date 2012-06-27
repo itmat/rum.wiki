@@ -106,7 +106,7 @@ kinds of reads:
 
 * Those that align to a unique location (unique mappers)
 * Those that align to multiple locations (non-unique mappers)
-*  Those that don't align anywhere (non-mappers). 
+*  Those that don't align anywhere (non-mappers)
 
 ### feature_quantifications_NAME
 
