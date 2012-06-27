@@ -53,6 +53,12 @@ Please email *Gregory Grant* with any questions/comments: [ggrant@pcbi.upenn.edu
 Credits
 -------
 
+<img style="float:left" src="http://www.cbil.upenn.edu/RUM/penn_logo.jpg"></img>
+http://www.cbil.upenn.edu/RUM/kirby_icon.jpg
+http://www.cbil.upenn.edu/RUM/pcbiLogo.gif
+http://www.cbil.upenn.edu/RUM/bckgrd_itmat_logo.png
+http://www.cbil.upenn.edu/RUM/eupathdb_icon.jpg
+
 Gregory R. Grant<sup>1,2,4</sup>, Michael Farkas<sup>3</sup>, Angel Pizarro<sup>2</sup>, Nicholas Lahens<sup>5</sup>, Jonathan Schug, Brian Brunk<sup>1</sup>, Christian J. Stoeckert Jr<sup>1,4</sup>, John B. Hogenesch<sup>1,2,5</sup> and Eric A. Pierce<sup>3</sup>
 
 1. [Penn Center for Bioinformatics](http://pcbi.upenn.edu/), University of Pennsylvania School of Medicine, Philadelphia, PA 19104
