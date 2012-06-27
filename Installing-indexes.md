@@ -53,4 +53,4 @@ it.
 
 ------------------------------------------------------------------------------
 
-Next: [Running RUM](User-Guide)
+Next: [Creating indexes](Creating-indexes) or [running RUM](User-Guide)
