@@ -25,7 +25,7 @@ against. We currently have the following indexes available:
 
 If the index you need is in this list, please see below for
 instructions on installing it. Otherwise, you'll need to [create your
-own index](Creating-indexes.md).
+own index](Creating-indexes).
 
 By default it will install indexes in the location where you
 installed RUM itself, but you can use the `--prefix` option to tell it
