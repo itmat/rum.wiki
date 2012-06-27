@@ -41,7 +41,8 @@ Coverage plots are generated, normalized intensities for genes,
 introns and exons are generated, and files describing the junctions
 are generated. Files are also generated that have the alignment for
 each read, one per line, in RUM and SAM format. These output files are
-described in more detail below.
+described in more detail in a [later section](User-guide) of this user
+guide.
 
 ![RUM workflow](http://www.cbil.upenn.edu/RUM/workflow_new1_noicon_small.jpg)
 
