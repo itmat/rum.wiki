@@ -1,6 +1,8 @@
 Installing RUM
 ==============
 
+This page describes how to obtain and install the RUM pipeline.
+
 System Requirements
 -------------------
 
