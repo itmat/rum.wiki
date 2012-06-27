@@ -45,6 +45,11 @@ described in more detail below.
 
 ![RUM workflow](http://www.cbil.upenn.edu/RUM/workflow_new1_noicon_small.jpg)
 
+Contact
+-------
+
+Please email *Gregory Grant* with any questions/comments: [ggrant@pcbi.upenn.edu](ggrant@pcbi.upenn.edu).
+
 ------------------------------------------------------------------------------
 
 Next: [installing RUM](Installing-RUM)
