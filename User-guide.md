@@ -248,3 +248,7 @@ and columns=samples. Run it without parameters to get the usage:
 ```sh
 perl rum/bin/featurequant2geneprofiles.pl
 ```
+
+------------------------------------------------------------------------------
+
+Next (optional): [Running a job on a cluster](Running-a-job-on-a-cluster)
