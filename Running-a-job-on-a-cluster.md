@@ -81,6 +81,7 @@ running a command like this for each chunk:
 rum_runner align \
     --output sample123 \
     --process          \
+    --child            \
     --chunk $chunk
 ```
 
