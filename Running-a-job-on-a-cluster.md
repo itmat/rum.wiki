@@ -99,6 +99,11 @@ cluster. At the very least, you should be able to write a simple shell
 script that ssh'es into N nodes and runs a command similar to the
 above on each node.
 
+If you leave the `--chunk` option out, RUM will launch all N chunks at
+the same time, on the current machine. You probably don't want to do
+this unless you have plenty of RAM on that machine; at least 6 GB per
+chunk for a mammalian genome.
+
 ### Postprocessing
 
 After all the chunks have finished, you will need to run a
