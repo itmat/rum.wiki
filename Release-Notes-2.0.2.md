@@ -42,3 +42,7 @@ The documentation for a few options has been expanded in the output of
 `rum_runner help` and `rum_runner help align`. Some of error messages
 that you'll get if you enter invalid options have also been clarified.
 
+-------------------------------------------------
+
+The full list of issues addressed in this release is
+[here](https://github.com/PGFI/rum/issues?milestone=18&state=closed).
