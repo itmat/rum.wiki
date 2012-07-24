@@ -1,8 +1,9 @@
 ---------------------------------------------------
 
 Note: If you are a RUM 1.x user and you haven't read the [release
-notes for RUM 2.0.1], please do so. That version contains lots of
-changes from RUM 1.x.
+notes for RUM
+2.0.1](https://github.com/PGFI/rum/wiki/Release-Notes-2.0.1), please
+do so. That version contains lots of changes from RUM 1.x.
 
 ---------------------------------------------------
 
