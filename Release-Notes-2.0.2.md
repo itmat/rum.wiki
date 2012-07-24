@@ -29,7 +29,7 @@ Fix a couple regressions in output files
 ----------------------------------------
 
 In 2.0.1, we had a regression where the novel exon quantification file
-(novel_inferred_internal_exons_quantifications_...) incorrectly
+(novel_inferred_internal_exons_quantifications...) incorrectly
 contained the gene-level quantifications, and not exon
 quantifications. This is fixed in 2.0.2.
 
