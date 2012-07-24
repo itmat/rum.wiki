@@ -29,4 +29,6 @@ pointers:
 
 ## Release Notes
 
+* [2.0.2](wiki/Release-Notes-2.0.2)
 * [2.0.1](wiki/Release-Notes-2.0.1)
+
