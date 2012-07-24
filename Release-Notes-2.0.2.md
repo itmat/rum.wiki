@@ -14,7 +14,7 @@ Fix accuracy issue in mapping_stats.txt file
 
 In 2.0.1, the "number of bases covered" counts in the
 mapping_stats.txt file were incorrect, and they were often well over
-100%. This has been fixed in 2.0.1.
+100%. This has been fixed in 2.0.2.
 
 Add RUM job report file
 -----------------------
@@ -29,7 +29,7 @@ Fix a couple regressions in output files
 ----------------------------------------
 
 In 2.0.1, we had a regression where the novel exon quantification file
-(novel_inferred_internal_exons_quantifications_*) incorrectly
+(novel_inferred_internal_exons_quantifications_...) incorrectly
 contained the gene-level quantifications, and not exon
 quantifications. This is fixed in 2.0.2.
 
