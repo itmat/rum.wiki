@@ -27,7 +27,7 @@ FASTQ.
 ```sh
 rum_runner align
     --index $RUM_INDEXES/ORGANISM \
-    --output-dir data/Lane1       \
+    --output data/Lane1       \
     --name Lane1                  \
     data/Lane1/reads.txt
 ```
@@ -37,7 +37,7 @@ For paired-end run as follows
 ```sh
 rum_runner align
     --index $RUM_INDEXES/ORGANISM \
-    --output-dir data/Lane1       \
+    --output data/Lane1       \
     --name Lane1                  \
     data/Lane1/forwardreads.txt data/Lane1/reversereads.txt
 ```
