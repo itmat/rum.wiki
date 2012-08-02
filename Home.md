@@ -17,6 +17,7 @@ appreciate your feedback.
 3. [Installing indexes](wiki/Installing-indexes)
 4. [Creating indexes](wiki/Creating-indexes) (optional)
 5. [Running RUM](wiki/Running-RUM)
+5. [RUM output files](wiki/RUM-output-files)
 6. [Running RUM on a cluster](wiki/Running-a-job-on-a-cluster) (optional)
 7. [Running RUM on AWS (via StarCluster)](wiki/StarCluster) (optional)
 

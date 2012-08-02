@@ -136,4 +136,4 @@ perl rum/bin/featurequant2geneprofiles.pl
 
 ------------------------------------------------------------------------------
 
-Next: [Interpreting output files](Output-files)
+Next: [RUM output files](RUM-output-files)
