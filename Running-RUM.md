@@ -27,8 +27,9 @@ FASTQ.
 ```sh
 rum_runner align
     --index $RUM_INDEXES/ORGANISM \
-    --output data/Lane1       \
+    --output data/Lane1           \
     --name Lane1                  \
+    --chunks 1                    \
     data/Lane1/reads.txt
 ```
 
@@ -37,8 +38,9 @@ For paired-end run as follows
 ```sh
 rum_runner align
     --index $RUM_INDEXES/ORGANISM \
-    --output data/Lane1       \
+    --output data/Lane1           \
     --name Lane1                  \
+    --chunks 1                    \
     data/Lane1/forwardreads.txt data/Lane1/reversereads.txt
 ```
 
@@ -85,15 +87,27 @@ This will print a short report showing which steps of the pipeline
 have been completed. Please see `rum_runner help status` for more
 information.
 
+### Stopping a job
+
+If you need to stop a job and restart it later, use
+
+```sh
+rum_runner stop -o OUTPUT_DIR
+```
+
+Please see `rum_runner help stop` for more information.
+
 ### Killing a job
 
-If you need to kill a job for some reason, use
+If you want to completely abort a job, you can use
 
 ```sh
 rum_runner kill -o OUTPUT_DIR
 ```
 
-Please see `rum_runner help kill` for more information.
+This will stop the job and remove all the output files associated with
+it. DO NOT run this if you want to restart the job later from where it
+left off; use `rum_runner stop` instead in that case.
 
 ### Cleaning up
 
