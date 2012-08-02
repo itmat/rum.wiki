@@ -1,3 +1,5 @@
+ <img style="float:right;" src="http://cbil.upenn.edu/RUM/rumpouring2.gif" class="float: right"></img>
+
 Output files
 ------------
 
