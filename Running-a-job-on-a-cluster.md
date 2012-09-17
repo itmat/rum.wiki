@@ -75,7 +75,7 @@ rum_runner init          \
 After the job is initialized, you can run the "preprocessing" phase, which splits the input file up into chunks:
 
 ```sh
-rum_runner resume
+rum_runner resume      \
     --output sample123 \
     --preprocess
 ```
@@ -89,7 +89,7 @@ The next step is to actually process each chunk. You would do that by
 running a command like this for each chunk:
 
 ```sh
-rum_runner resume \
+rum_runner resume      \
     --output sample123 \
     --chunk $chunk
 ```
@@ -115,7 +115,22 @@ After all the chunks have finished, you will need to run a
 postprocessing step on one node to merge all the results together:
 
 ```sh
-rum_runner resume
+rum_runner resume      \
     --output sample123 \
     --postprocess
 ```
+
+Customizing RUM for another cluster
+-----------------------------------
+
+If you do not want to script jobs for your cluster as described above,
+you can most likely get the behavior you want by adding another class
+to the RUM source code.
+
+RUM::Platform::Cluster is an abstract base class for interfacing with
+a cluster. There is currently only one implementation:
+RUM::Platform::SGE.  If you want to customize RUM so that rum_runner
+will automatically distribute work on your cluster, you should be able
+to write another class that extends RUM::Platform::Cluster, and put
+the platform-specific code in there. Please see RUM::Platform::SGE as
+a model implementation.
