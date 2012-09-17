@@ -55,18 +55,29 @@ If your cluster is not based on Sun Grid Engine, but is Linux-based,
 you can probably still use RUM to process the input in parallel on
 your cluster, but you will need to run the job in several steps.
 
-### Preprocessing
+### Initialization
 
-The first step is to split the input files into chunks:
+The first step is to "initialize" the job. This command should run
+very quickly, and simply creates the output directory and sets up the
+job configuration file:
 
 ```sh
-rum_runner align         \
+rum_runner init          \
     --output sample123   \
     --name   sample123   \
     --index  indexes/mm9 \
     --chunks 30          \
-    --preprocess         \
     forward.fq reverse.fq
+```
+
+### Preprocessing
+
+After the job is initialized, you can run the "preprocessing" phase, which splits the input file up into chunks:
+
+```sh
+rum_runner resume
+    --output sample123 \
+    --preprocess
 ```
 
 The `--preprocess` option tells it just to do the preprocessing phase
@@ -78,19 +89,13 @@ The next step is to actually process each chunk. You would do that by
 running a command like this for each chunk:
 
 ```sh
-rum_runner align \
+rum_runner resume \
     --output sample123 \
-    --process          \
-    --child            \
     --chunk $chunk
 ```
 
 where `$chunk` is an integer between 1 and the number of chunks you
-specified with the `--chunks` option. Note the first time you run
-`rum_runner align ...` on an `--output` directory, it will save all
-the other job settings in a file called
-`$output/.rum/job_settings`. This means you won't have to specify the
-other settings like `--name`, `--index`, or `--chunks` later.
+specified with the `--chunks` option in the "rum_runner init" command.
 
 If you were running a job in 30 chunks, you would submit a command
 like the above for `$chunk` from 1 through 30. The method you actually
@@ -110,5 +115,7 @@ After all the chunks have finished, you will need to run a
 postprocessing step on one node to merge all the results together:
 
 ```sh
-rum_runner align --output sample123 --postprocess
+rum_runner resume
+    --output sample123 \
+    --postprocess
 ```
