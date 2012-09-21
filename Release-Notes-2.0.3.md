@@ -42,3 +42,25 @@ Performance improvements
 * Speed up quantifyexons.pl's worst-case performance
 
 The full list of issues addressed in this release is [here]().
+
+Alignment changes
+-----------------
+
+Several of the changes have affected the alignment algorithm
+slightly. By default, we now cap the number of alignments produced by
+bowtie at 100. The purpose of this change is to avoid situations where
+we have to consider thousands of combinations of Bowtie mappings,
+resulting in poor performance. The effect of this change is that RUM
+may now suppress some ambiguous Bowtie alignments that used to be
+included in the results.
+
+We also fixed a bug in the code that processes the Bowtie genome
+alignments. Prior to 2.0.3, we were accidentally suppressing many
+non-unique alignments for paired reads.
+
+The net effect of both of these changes is that RUM 2.0.3 may produce
+more alignments for some reads and fewer alignments for other reads.
+
+<table>
+<tr><td>Foo</td></tr>
+</table>
