@@ -62,5 +62,48 @@ The net effect of both of these changes is that RUM 2.0.3 may produce
 more alignments for some reads and fewer alignments for other reads.
 
 <table>
-<tr><td>Foo</td></tr>
+  <tr>
+    <th>Old mapping</th>
+    <th>New mapping</th>
+    <th>Number of reads</th>
+    <th>Percent of total job</th>
+  </tr>
+
+  <tr>
+    <td>unique</td><td>unique</td><td>68655126</td><td>78.08057%</td>
+  </tr>
+
+  <tr>
+    <td>none</td><td>none</td><td>10011229</td><td>11.38564%</td>
+  </tr>
+
+  <tr>
+    <td>non-unique</td><td>non-unique</td><td>9249449</td><td>10.51928%</td>
+  </tr>
+
+  <tr>
+    <td>unique</td><td>non-unique</td><td>9641</td><td>0.01096%</td>
+  </tr>
+
+  <tr>
+    <td>non-unique</td><td>unique</td><td>2514</td><td>0.00286%</td>
+  </tr>
+
+  <tr>
+    <td>unique</td><td>none</td><td>410</td><td>0.00047%</td>
+  </tr>
+
+  <tr>
+    <td>non-unique</td><td>none</td><td>173</td><td>0.00020%</td>
+  </tr>
+
+  <tr>
+    <td>none</td><td>non-unique</td><td>18</td><td>0.00002%</td>
+  </tr>
+
+  <tr>
+    <td>none</td><td>unique</td><td>3</td><td>0.00000%</td>
+  </tr>
+
 </table>
+
