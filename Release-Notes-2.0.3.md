@@ -59,14 +59,23 @@ alignments. Prior to 2.0.3, we were accidentally suppressing many
 non-unique alignments for paired reads.
 
 The net effect of both of these changes is that RUM 2.0.3 may produce
-more alignments for some reads and fewer alignments for other reads.
+more alignments for some reads and fewer alignments for other
+reads. We analyzed the changes in the number of alignments for reads
+for a typical job, consisting of approximately 87 million reads of
+length 101 mapped against the hg19 index. We place each read in a
+class according to the number of alignments that RUM produced for it:
+"none", "unique", and "non-unique". For this data set, 99.985% of the
+reads were put in the same class by both versions of RUM.
+
+The following table shows the number of reads that moved from one
+class to another, for each combination of classes:
 
 <table>
   <tr>
     <th>Old mapping</th>
     <th>New mapping</th>
     <th>Number of reads</th>
-    <th>Percent of total job</th>
+    <th>Percent of all reads for job</th>
   </tr>
 
   <tr>
