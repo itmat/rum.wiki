@@ -7,7 +7,19 @@ do so. That version contains lots of changes from RUM 1.x.
 
 ---------------------------------------------------
 
-rum_runner usability changes
+The major changes between RUM 2.0.2 and 2.0.3 are to address some
+bugs, improve usability, and improve performance for some jobs. Please
+see more details below.
+
+Bug fixes
+---------
+
+The most notable bug that was address is #93. In the junction *.bed
+files, we were coloring known and novel junctions with the same
+colors, where they should have been two different colors. This has
+been fixed in 2.0.3.
+
+Usability changes
 ----------------------------
 
 We have added some actions to rum_runner in order to improve the
@@ -32,10 +44,10 @@ archive any old log files and leave them around as a tar.gz file.
 Performance improvements
 ------------------------
 
-* Quantifing novel exons
+* Quantifying novel exons
 
 * Make `rum_runner status` indicate whether rum is currently running
-* Fix an issue where known and novel junctions were being colored the same (#93)
+
 
 * Make --chunks a required option
 * Documentation and error message improvements
@@ -115,4 +127,5 @@ class to another, for each combination of classes:
   </tr>
 
 </table>
+
 
