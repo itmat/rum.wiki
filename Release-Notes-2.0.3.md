@@ -14,7 +14,7 @@ see more details below.
 Bug fixes
 ---------
 
-The most notable bug that was address is #93. In the junction *.bed
+The most notable bug that was addressed is #93. In the junction *.bed
 files, we were coloring known and novel junctions with the same
 colors, where they should have been two different colors. This has
 been fixed in 2.0.3.

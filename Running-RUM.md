@@ -97,6 +97,25 @@ rum_runner stop -o OUTPUT_DIR
 
 Please see `rum_runner help stop` for more information.
 
+### Resuming a job
+
+If you have a job that crashed or that you had to stop for some reason, you should be able to resume it from where it stopped with:
+
+```sh
+rum_runner resume -o OUTPUT_DIR
+```
+
+If you want to restart it from an earlier step, you can use the `--from-step` option:
+
+```sh
+rum_runner resume -o OUTPUT_DIR --from-step 17
+```
+
+You can find the step numbers for your job using `rum_runner
+status`. Note that unless you ran RUM with the `--no-clean` option, it
+may have to actually back up to an earlier step if intermediate files
+have been cleaned up.
+
 ### Killing a job
 
 If you want to completely abort a job, you can use
