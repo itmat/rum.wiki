@@ -22,14 +22,20 @@ been fixed in 2.0.3.
 Usability changes
 ----------------------------
 
-We have added some actions to rum_runner in order to improve the
-usability.
+We have added some actions and changed the meaning of some existing
+actions in order to improve the usability.
 
 * `rum_runner stop` now stops a running job but leaves it intact
 * `rum_runner kill` stops a running job and removes all of its output files
 * `rum_runner init` initializes a new job but does not run it
 * `rum_runner align` now starts a new job from scratch but does not restart an existing job
 * `rum_runner resume` will resume a previously run or initialized job from wherever it left off
+
+Now if you run `rum_runner align` on a directory that already has a
+RUM job initialized in it, it will refuse to run the job. If you want
+to resume an existing job that crashed or was stopped, use `rum_runner
+resume`. If you want to abort the job and start from scratch, use
+`rum_runner kill` and then `rum_runner align` again.
 
 Please see [Running RUM](Running-RUM) for a full description of these
 commands.
@@ -64,6 +70,8 @@ utilization.
 We have attempted to reduce the running time of the "Quantify novel
 exons" step by changing the data structure that the program uses to
 accumulate quantification counts.
+
+TODO: Include tables when they're done.
 
 Alignment changes
 -----------------
