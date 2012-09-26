@@ -31,6 +31,9 @@ usability.
 * `rum_runner align` now starts a new job from scratch but does not restart an existing job
 * `rum_runner resume` will resume a previously run or initialized job from wherever it left off
 
+Please see [Running RUM](Running-RUM) for a full description of these
+commands.
+
 Logging changes
 ---------------
 
