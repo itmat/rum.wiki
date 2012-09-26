@@ -44,16 +44,23 @@ archive any old log files and leave them around as a tar.gz file.
 Performance improvements
 ------------------------
 
-* Quantifying novel exons
+RUM 2.0.3 includes some changes that should improve performance for
+many jobs. 
 
-* Make `rum_runner status` indicate whether rum is currently running
+We have added a default limit of 100 non-unique Bowtie alignments per
+read. This may make processing Bowtie's output much faster, and may
+result in fewer non-unique mappings, which would improve performance
+some.
 
+Prior to RUM 2.0.3, RUM would wait for Bowtie and Blat to finish
+before starting to process their output. As of RUM 2.0.3 it now reads
+the output of those programs as it is being produced. In many
+situations this will reduce the amount of I/O and result in better CPU
+utilization.
 
-* Make --chunks a required option
-* Documentation and error message improvements
-* Speed up quantifyexons.pl's worst-case performance
-
-The full list of issues addressed in this release is [here]().
+We have attempted to reduce the running time of the "Quantify novel
+exons" step by changing the data structure that the program uses to
+accumulate quantification counts.
 
 Alignment changes
 -----------------
@@ -128,4 +135,14 @@ class to another, for each combination of classes:
 
 </table>
 
+
+Other changes
+-------------
+
+* Make `rum_runner status` indicate whether rum is currently running
+* Make --chunks a required option
+* Documentation and error message improvements
+
+
+The full list of issues addressed in this release is [here]().
 
