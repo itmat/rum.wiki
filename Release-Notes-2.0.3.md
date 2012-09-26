@@ -142,10 +142,10 @@ class to another, for each combination of classes:
 Other changes
 -------------
 
-* Make `rum_runner status` indicate whether rum is currently running
-* Make --chunks a required option
-* Documentation and error message improvements
-
+* Make `rum_runner status` indicate whether rum is currently running.
+* Make --chunks a required option.
+* Documentation and error message improvements.
+* Get rid of .rum directory and move job configuration to "rum_job_config" in the output directory.
 
 The full list of issues addressed in this release is [here]().
 
