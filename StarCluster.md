@@ -13,13 +13,24 @@ Follow the [StarCluster Quick Tutorial](http://web.mit.edu/star/cluster/docs/lat
 
 ## 3. Make an EBS Volume with pre-installed RUM tools and indexes ##
 
-We will use the officially supported Python `boto` library to create a volume for NGS tools, including RUM v1.09, BWA v0.6.1, Bowtie2 beta 5, Bowtie 0.12.7, GATK 1.4, and samtools v0.1.18.
+We provide an EBS snapshot (snap-1f73906b) of RUM version 2.0.2_07 along with the pre-compiled RUM genome indexes. You can create a volume from this snapshot in two ways:
+
+### 3.1.a Via EC2 API tools
+
+If you have EC2 Tools installed, you can use that to careate the volume. Again, please pay attention to the region you will be requesting in the StarCluster config.
+
+```
+$ ec2-create-volume --private-key pk-XXXX.pem --cert cert-XXXX.pem --region us-east-1a --snapshot snap-1f73906b --size 100
+```
+### 3.1.b Using a Python script
+
+Here we will use the Python `boto` library to create a volume pre-populated with RUM v2.0.2_07 and all of the indexes.
 
 First make sure that boto is installed.
 
 ```
 # you may need to use sudo to do this
-easy_install boto
+pip install boto
 ```
 
 Then use the following script to create a new EBS volume from the public RUM snapshot. Pay particular attention to the *availability zone* to make sure it matches StarCluster's configured zone. The script also assumes that you have exported your AWS credentials to your shell:
@@ -40,8 +51,8 @@ conn = boto.connect_ec2(environ["AWS_ACCESS_KEY_ID"],environ["AWS_SECRET_ACCESS_
 size = 100
 #adjust to the same zone as StarCluster config
 zone = "us-east-1a"
-# Description: RUMv1.09, BWAv0.6.1, Bowtie2b5, Bowtie0.12.7, GATK1.4, samtools0.1.18
-snapshot = "snap-aec239d5"
+# Description: RUMv2.0.2_7
+snapshot = "snap-1f73906b"
 v = conn.create_volume(size,zone,snapshot)
 print v
 ```
@@ -52,25 +63,18 @@ Save this script to your filesystem and run it (in this case we named it `create
 python create_rum_ebs.py
 ```
 
-*ALTERNATIVE METHOD*
-If you have EC2 Tools installed, you can use that to create the volume. Again, please pay attention to the region you will be requesting in the StarCluster config.
+### 3.2 Finishing up
 
-```
-$ ec2-create-volume --private-key pk-XXXX.pem --cert cert-XXXX.pem --region us-east-1a --snapshot snap-aec239d5 --size 100
-```
-
-Either the python script or ec2-tools will spit out a volume identifier, which you must now add to the StarCluster configuration file.
+Now add the newly created volume to your StarCluster configuration file.
 
 ```
 #############################
 ## Configuring EBS Volumes ##
 #############################
-[vol ngstools]
-volume_id = vol-a123bcd4
-mount_path = /ngstools
-device = /dev/sdf
+[vol rum]
+volume_id = vol-a1b2c3d4
+mount_path = /rum
 ```
-*Note:* that I have hard-coded the mount device in the definition. This is due to a particular bug in starcluster that will not automatically mount devices that are not partitioned (e.g. /dev/sdz1). This may have already been fixed in newer releases of StarCluster.
 
 ## 4. Create EBS volumes to store input reads and RUM results ##
 
