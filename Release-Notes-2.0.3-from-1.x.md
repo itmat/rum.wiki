@@ -1,14 +1,16 @@
-There are lots of exciting enhancements in RUM 2.0. This document highlights the most visible changes between RUM 1.x and RUM 2.0.
+There are lots of exciting enhancements in RUM 2.0. The user interface
+has changed significantly, and the structure of the indexes is
+slightly different. If you have used RUM 1.x previously, we recommend
+reading this document in its entirety in order to familiarize yourself
+with the new feature in RUM 2.
 
 Standard Perl Installation
 --------------------------
 
-RUM now follows the convention for Perl modules. We use `Makefile.PL` to drive the installation. Please see the `README.md` file in your distribution or the [Installation wiki page](Installation) for installation instructions.
-
-Better SAM output
------------------
-
-We have revised the output SAM formatted results so that they validate against the [Picard SAM parser](http://picard.sourceforge.net/).
+RUM now follows the convention for Perl modules. We use `Makefile.PL`
+to drive the installation. Please see the `README.md` file in your
+distribution or the [Installation wiki page](Installation) for
+installation instructions.
 
 Cleaner User Interface
 ----------------------
@@ -59,6 +61,36 @@ specified by the first command-line argument:
 * `rum_runner kill -o *dir*`: Stop a job running in a specified directory.
 
 * `rum_runner version`: Print out the version of RUM.
+
+New index structure
+-------------------
+
+In RUM 2, each index is stored in its own directory, and you indicate
+to RUM which index you want to use simply by giving the path to that
+directory. If you have existing RUM 1.x indexes, you will need to
+either migrate them to the new structure or re-install the indexes.
+
+If your indexes are available on our server, it may be easier for you
+to simply reinstall them. You can do that by simply running
+
+```
+rum_indexes --prefix *master-index-dir*
+```
+
+where *master-index-dir* is the directory where you want all of your
+indexes to go. This will show you a list of available indexes and
+prompt you for which indexes you want to install.
+
+If you have custom indexes, you can migrate them by running
+
+```
+rum_indexes --prefix *master-index-dir* --migrate CONFIG_FILES
+```
+
+where CONFIG_FILES is a list of one or more RUM 1.x configuration
+files. This will read in the configuration files you list, and convert
+all of those indexes into the new structure. Each migrated index will
+be placed in a subdirectory of *master-index-dir*.
 
 Job Status
 ----------
@@ -256,22 +288,11 @@ by modifying the `conf/rum_logging.conf` file in the RUM
 distribution. See http://mschilli.github.com/log4perl/ for more
 information.
 
-Other Changes
--------------
+Better SAM output
+-----------------
 
-* We have added lots of unit and integration tests.
-
-* Intermediate output files produced for the chunks now go in
-  `*output-dir*/chunks`.
-
-* Log files all go in `*output-dir*/log`.
-
-* The mechanism for running jobs on an SGE cluster has been made
-  extensible, so that we may be able to support other types of
-  clusters in the future. You should be able to run RUM on any
-  Linux-based cluster using the `--preprocess`, `--process`,
-  `--postprocess`, and `--chunks` options. Please see [Running a job
-  on a cluster](Running-a-job-on-a-cluster) for more details.
+We have revised the output SAM formatted results so that they validate
+against the [Picard SAM parser](http://picard.sourceforge.net/).
 
 Add RUM job report file
 -----------------------
@@ -382,14 +403,20 @@ class to another, for each combination of classes:
 
 </table>
 
-
-Other changes
+Other Changes
 -------------
 
-* Make `rum_runner status` indicate whether rum is currently running.
-* Make --chunks a required option.
-* Documentation and error message improvements.
-* Get rid of .rum directory and move job configuration to "rum_job_config" in the output directory.
+* We have added lots of unit and integration tests.
 
-The full list of issues addressed in this release is [here]().
+* Intermediate output files produced for the chunks now go in
+  `*output-dir*/chunks`.
+
+* Log files all go in `*output-dir*/log`.
+
+* The mechanism for running jobs on an SGE cluster has been made
+  extensible, so that we may be able to support other types of
+  clusters in the future. You should be able to run RUM on any
+  Linux-based cluster using the `--preprocess`, `--process`,
+  `--postprocess`, and `--chunks` options. Please see [Running a job
+  on a cluster](Running-a-job-on-a-cluster) for more details.
 
