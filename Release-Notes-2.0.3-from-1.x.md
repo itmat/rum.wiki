@@ -268,7 +268,10 @@ Other Changes
 
 * The mechanism for running jobs on an SGE cluster has been made
   extensible, so that we may be able to support other types of
-  clusters in the future.
+  clusters in the future. You should be able to run RUM on any
+  Linux-based cluster using the `--preprocess`, `--process`,
+  `--postprocess`, and `--chunks` options. Please see [Running a job
+  on a cluster](Running-a-job-on-a-cluster) for more details.
 
 Add RUM job report file
 -----------------------
@@ -300,9 +303,10 @@ We have attempted to reduce the running time of the "Quantify novel
 exons" step by changing the data structure that the program uses to
 accumulate quantification counts.
 
-Using typical input files, we have seen performance improvements
-ranging from 17% to 24% in terms of total CPU time (across all chunks)
-and 14% to 24% in terms of wall clock time.
+The running time will vary heavily from job to job, but we have seen
+performance improvements ranging from 17% to 24% in terms of total CPU
+time (across all chunks) and 14% to 24% in terms of wall clock time,
+using typical input files mapped against the hg19 index.
 
 
 Alignment changes
