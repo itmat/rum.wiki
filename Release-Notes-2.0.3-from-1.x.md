@@ -28,7 +28,7 @@ The command-line interface for RUM has changed in the following ways:
   **[Actions](actions)** section, below for a full list and
   description of each.
 
-#### Actions [actions]
+#### Actions
 
 `rum_runner` now has several different actions you can run. An action is
 specified by the first command-line argument:
