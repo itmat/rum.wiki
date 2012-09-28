@@ -30,7 +30,7 @@ pointers:
 
 ## Release Notes
 
-* [2.0.x (consolidated)](wiki/Transitioning-from-RUM-1-to-RUM-2.md)
+* [2.0.x (consolidated)](wiki/Transitioning-from-RUM-1-to-RUM-2)
 * [2.0.3](wiki/Release-Notes-2.0.3)
 * [2.0.2](wiki/Release-Notes-2.0.2)
 * [2.0.1](wiki/Release-Notes-2.0.1)
