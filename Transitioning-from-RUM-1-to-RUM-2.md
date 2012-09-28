@@ -275,7 +275,7 @@ Third-Party Libraries
 ### Autodie
 
 You will now need the `autodie` Perl module. If you are using perl >=
-5.10, this should already be installed. If not, you may neet to
+5.10, this should already be installed. If not, you may need to
 install it. You should be able to install it very quickly by running:
 
 ```sh
