@@ -1,10 +1,14 @@
+Transitioning from RUM 1.x to RUM 2.0.3 
+=======================================
+
 There are many exciting enhancements in RUM 2.0. The user interface
 and the job management system have been completely rewritten, in order
 to provide the user with more control over the job, and to improve
 reliability. The installation method has been changed to follow the
 de-facto Perl standard. A user can now easily check the status of a
-running job, stop a job, and restart one from where it left off. RUM 2
-should run slightly faster for most input files.
+running job, stop a job, and restart one from where it left off. Some
+performance improvements have been made, and RUM 2 should run slightly
+faster for most input files.
 
 If you have used RUM 1.x previously, we recommend reading this
 document in its entirety in order to familiarize yourself with the new
@@ -63,8 +67,6 @@ specified by the first command-line argument:
 
 * `rum_runner help [action]`: Get help. Use `rum_runner help *action*` to
   get help for a particular action.
-
-* `rum_runner kill -o *dir*`: Stop a job running in a specified directory.
 
 * `rum_runner version`: Print out the version of RUM.
 
