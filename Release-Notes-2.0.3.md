@@ -75,7 +75,6 @@ Using typical input files, we have seen performance improvements
 ranging from 17% to 24% in terms of total CPU time (across all chunks)
 and 14% to 24% in terms of wall clock time.
 
-TODO: Include tables when they're done.
 
 Alignment changes
 -----------------
