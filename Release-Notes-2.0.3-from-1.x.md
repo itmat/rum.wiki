@@ -25,7 +25,7 @@ The command-line interface for RUM has changed in the following ways:
 * `rum_runner` now has multiple actions that it can perform: running a
   pipeline; checking the status of a job; stopping a job; resuming a
   stopped job; killing a job; and performing other common actions. See
-  **[Actions](actions)** section, below for a full list and
+  **[Actions](#Actions)** section, below for a full list and
   description of each.
 
 #### Actions
