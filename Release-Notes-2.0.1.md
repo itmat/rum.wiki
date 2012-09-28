@@ -3,7 +3,7 @@ There are lots of exciting enhancements in RUM 2.0. This document highlights the
 Standard Perl Installation
 --------------------------
 
-RUM now follows the convention for Perl modules. We use `Makefile.PL` to drive the installation. Please see the `README.md` file in your distribution or the [Installation wiki page](Installation) for installation instructions.
+RUM now follows the convention for Perl modules. We use `Makefile.PL` to drive the installation. Please see the `README.md` file in your distribution or the [Installation wiki page](Installing RUM) for installation instructions.
 
 Better SAM output
 -----------------
@@ -18,12 +18,12 @@ The command-line interface for RUM has changed in the following ways:
 
 * RUM_runner.pl has been renamed to rum_runner.
 
-* Command-line options have changed to match standard Unix
-  conventions. Long options start with two dashes, e.g. `--index` or
+* Command-line options now follow standard Unix conventions. Long
+  options start with two dashes, e.g. `--index` or
   `--strand-specific`. Short options only have one dash,
   e.g. `-o`. Please run `rum_runner help` for help information.
 
-* `rum_runner` now has multiple actions that it can perform: running a pipeline; checking the status of a job; killing a job; and performing other common actions. See **[Actions](actions)** section, below for a full list and description of each.
+* `rum_runner` now has multiple actions that it can perform: running a pipeline, checking the status of a job, killing a job, and performing other common actions. See **[Actions](actions)** section, below for a full list and description of each.
 
 #### Actions [actions]
 

@@ -19,7 +19,7 @@ Standard Perl Installation
 
 RUM now follows the convention for Perl modules. We use `Makefile.PL`
 to drive the installation. Please see the `README.md` file in your
-distribution or the [Installation wiki page](Installation) for
+distribution or the [Installation wiki page](Installing RUM) for
 installation instructions.
 
 Cleaner User Interface
@@ -73,10 +73,20 @@ specified by the first command-line argument:
 New index structure
 -------------------
 
-In RUM 2, each index is stored in its own directory, and you indicate
-to RUM which index you want to use simply by giving the path to that
-directory. If you have existing RUM 1.x indexes, you will need to
-either migrate them to the new structure or re-install the indexes.
+In RUM 2, the structure of the indexes has changed, and we have
+introduced a new tool called `rum_indexes` that should be used to
+manage your indexes. 
+
+Each index is now stored in its own directory, and you indicate to RUM
+which index you want to use simply by giving the path to that
+directory. There is now a tool called rum_indexes that you can use to
+install indexes. We recommend keeping all of your index directories
+under one common parent directory. When you run `rum_indexes`, you
+specify the location of this parent directory with the `--prefix`
+option.
+
+If you have existing RUM 1.x indexes, you will need to either migrate
+them to the new structure or re-install the indexes.
 
 If your indexes are available on our server, it may be easier for you
 to simply reinstall them. You can do that by simply running
