@@ -273,8 +273,8 @@ well as all subprocesses. If you find that it doesn't, please open an
 issue [here](https://github.com/PGFI/rum/issues).
 
 If you are running a job in the background or on a cluster, use
-`rum_runner stop` to stop it. Use `rum_runner help stop` to see the
-full description of the `rum_runner stop` action.
+`rum_runner stop` to stop it. See `rum_runner help stop` for more
+information.
 
 Third-Party Libraries
 ---------------------
@@ -306,8 +306,8 @@ information.
 Better SAM output
 -----------------
 
-We have revised the output SAM formatted results so that they validate
-against the [Picard SAM parser](http://picard.sourceforge.net/).
+We have revised the format of the SAM output file so that it should
+validate against the [Picard SAM parser](http://picard.sourceforge.net/).
 
 Add RUM job report file
 -----------------------
@@ -421,7 +421,7 @@ class to another, for each combination of classes:
 Other Changes
 -------------
 
-* We have added lots of unit and integration tests.
+* We have added many unit and integration tests.
 
 * Intermediate output files produced for the chunks now go in
   `*output-dir*/chunks`.
