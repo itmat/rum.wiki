@@ -1,8 +1,14 @@
-There are lots of exciting enhancements in RUM 2.0. The user interface
-has changed significantly, and the structure of the indexes is
-slightly different. If you have used RUM 1.x previously, we recommend
-reading this document in its entirety in order to familiarize yourself
-with the new feature in RUM 2.
+There are many exciting enhancements in RUM 2.0. The user interface
+and the job management system have been completely rewritten, in order
+to provide the user with more control over the job, and to improve
+reliability. The installation method has been changed to follow the
+de-facto Perl standard. A user can now easily check the status of a
+running job, stop a job, and restart one from where it left off. RUM 2
+should run slightly faster for most input files.
+
+If you have used RUM 1.x previously, we recommend reading this
+document in its entirety in order to familiarize yourself with the new
+features in RUM 2.
 
 Standard Perl Installation
 --------------------------
