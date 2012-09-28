@@ -71,6 +71,10 @@ We have attempted to reduce the running time of the "Quantify novel
 exons" step by changing the data structure that the program uses to
 accumulate quantification counts.
 
+Using typical input files, we have seen performance improvements
+ranging from 17% to 24% in terms of total CPU time (across all chunks)
+and 14% to 24% in terms of wall clock time.
+
 TODO: Include tables when they're done.
 
 Alignment changes
