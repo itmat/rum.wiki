@@ -79,11 +79,9 @@ manage your indexes.
 
 Each index is now stored in its own directory, and you indicate to RUM
 which index you want to use simply by giving the path to that
-directory. There is now a tool called rum_indexes that you can use to
-install indexes. We recommend keeping all of your index directories
-under one common parent directory. When you run `rum_indexes`, you
-specify the location of this parent directory with the `--prefix`
-option.
+directory. We recommend keeping all of your index directories under
+one common parent directory. When you run `rum_indexes`, you specify
+the location of this parent directory with the `--prefix` option.
 
 If you have existing RUM 1.x indexes, you will need to either migrate
 them to the new structure or re-install the indexes.
@@ -95,8 +93,8 @@ to simply reinstall them. You can do that by simply running
 rum_indexes --prefix *master-index-dir*
 ```
 
-where *master-index-dir* is the directory where you want all of your
-indexes to go. This will show you a list of available indexes and
+where *master-index-dir* is the parent directory where you want all of
+your indexes to go. This will show you a list of available indexes and
 prompt you for which indexes you want to install.
 
 If you have custom indexes, you can migrate them by running
@@ -232,7 +230,7 @@ Restarting on a Cluster
 Restarting RUM alignments on a compute cluster  (e.g.  `--qsub`) __is the same__ as restarting local runs:
 
 ```sh
-rum_runner align -o sample01
+rum_runner resume -o sample01
 ```
 
 The difference is that you will not see the status messages, they will
@@ -246,25 +244,24 @@ Logging
 RUM will now use the popular `LOG::Log4perl` module for logging if you
 have it installed, or will use a simpler home-grown logging module if
 you don't. In either case, all of the log files will be placed in a
-`log` sub directory of the job directory. The log files are:
+`log` sub directory of the job directory.
 
-* `rum.log` - Main log file, contains output from preprocessing,
-  postprocessing, and monitoring chunks.
+By default RUM will write "info" level log messages to one set of
+files, and "error" level messages to another set. The info level files are:
 
-* `rum_errors.log` - Main error log file. This should be empty if all
-  goes well.
+* `rum.log` - Main log file, contains output from the preprocessing
+  phase, and from the master process that monitors the chunks.
 
 * `rum_N.log`, where N is the number of a chunk. Contains output from
   processing a single chunk of reads. If you don't run with multiple
   chunks, this will be folded into `rum.log`.
 
-* `rum_errors_N.log`. Errors for chunk N. This should be empty if
-  all goes well.
-
 * `rum_postproc.log` Output from the postprocessing phase.
 
-* `rum_errors_postproc.log` Errors from the postprocessing phase. This
-  should be empty if all goes well.
+The corresponding error log files are `rum_errors.log`,
+`rum_errors_N.log` where N is a chunk number, and
+`rum_postproc.log`. If everything goes well, these error log files
+should be empty.
 
 Error Handling, Job Cancellation
 --------------------------------
