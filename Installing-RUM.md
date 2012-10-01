@@ -35,10 +35,18 @@ install it by running:
 cpan -i Log::Log4perl
 ```
 
-If you have Log::Log4perl, you will be able to control logging output
-by modifying the `conf/rum_logging.conf` file in the RUM
-distribution. See http://mschilli.github.com/log4perl/ for more
-information.
+If you are able to install Log::Log4perl, you will be able to
+fine-tune the logging output by modifying the `conf/rum_logging.conf`
+file in the RUM distribution. This is very useful when developing RUM,
+but is not necessary for normal usage. If Log::Log4perl is not
+installed, RUM will use its own logging system, which will print the
+most important log messages to the log files as described in the
+[Logging](#Logging) section above. So if you aren't able to install
+Log::Log4perl, don't worry, you will most likely still get all the
+logging output you need for normal (non-development) usage.
+
+See http://mschilli.github.com/log4perl/ for more information about
+the module.
 
 Installing RUM
 --------------
