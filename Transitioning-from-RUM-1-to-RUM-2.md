@@ -304,7 +304,7 @@ file in the RUM distribution. This is very useful when developing RUM,
 but is not necessary for normal usage. If Log::Log4perl is not
 installed, RUM will use its own logging system, which will print the
 most important log messages to the log files as described in the
-(Logging)[#Logging] section above. So if you aren't able to install
+[Logging](#Logging) section above. So if you aren't able to install
 Log::Log4perl, don't worry, you will most likely still get all the
 logging output you need for normal (non-development) usage.
 
