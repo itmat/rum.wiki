@@ -17,10 +17,10 @@ features in RUM 2.
 Standard Perl Installation
 --------------------------
 
-RUM now follows the convention for Perl modules. We use `Makefile.PL`
-to drive the installation. Please see the `README.md` file in your
-distribution or the [Installation wiki page](Installing RUM) for
-installation instructions.
+RUM's installation process now follows the convention of using
+Makefile.PL. Please see the `README.md` file in your distribution or
+the [Installation wiki page](Installing RUM) for installation
+instructions.
 
 Cleaner User Interface
 ----------------------
@@ -29,8 +29,8 @@ The command-line interface for RUM has changed in the following ways:
 
 * RUM_runner.pl has been renamed to rum_runner.
 
-* Command-line options have changed to match standard Unix
-  conventions. Long options start with two dashes, e.g. `--index` or
+* Command-line options have changed to match Unix conventions. Long
+  options start with two dashes, e.g. `--index` or
   `--strand-specific`. Short options only have one dash,
   e.g. `-o`. Please run `rum_runner help` for help information.
 
@@ -298,10 +298,17 @@ install it by running:
 cpan -i Log::Log4perl
 ```
 
-If you have Log::Log4perl, you will be able to control logging output
-by modifying the `conf/rum_logging.conf` file in the RUM
-distribution. See http://mschilli.github.com/log4perl/ for more
-information.
+If you are able to install Log::Log4perl, you will be able to
+fine-tune the logging output by modifying the `conf/rum_logging.conf`
+file in the RUM distribution. This is very useful when developing RUM,
+but is not necessary for normal usage. If Log::Log4perl is not
+installed, RUM will use its own logging system, which will print the
+most important log messages to the log files as described in the
+(Logging)[#Logging] section above. So if you aren't able to install
+Log::Log4perl, don't worry, you will most likely still get all the
+logging output you need for normal (non-development) usage.
+
+See http://mschilli.github.com/log4perl/ for more information about the module.
 
 Better SAM output
 -----------------
