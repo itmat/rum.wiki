@@ -35,8 +35,8 @@ The command-line interface for RUM has changed in the following ways:
   e.g. `-o`. Please run `rum_runner help` for help information.
 
 * `rum_runner` now has multiple actions that it can perform: running a
-  pipeline; checking the status of a job; stopping a job; resuming a
-  stopped job; killing a job; and performing other common actions. See
+  pipeline, checking the status of a job, stopping a job, resuming a
+  stopped job, killing a job, and performing other common actions. See
   **[Actions](#Actions)** section, below for a full list and
   description of each.
 
@@ -84,10 +84,9 @@ one common parent directory. When you run `rum_indexes`, you specify
 the location of this parent directory with the `--prefix` option.
 
 If you have existing RUM 1.x indexes, you will need to either migrate
-them to the new structure or re-install the indexes.
-
-If your indexes are available on our server, it may be easier for you
-to simply reinstall them. You can do that by simply running
+them to the new structure or re-install the indexes. If your indexes
+are available on our server, it may be easier for you to simply
+reinstall them. You can do that by simply running
 
 ```
 rum_indexes --prefix *master-index-dir*
@@ -227,7 +226,8 @@ chunk in a terminal, it will tell you which steps it is skipping:
 Restarting on a Cluster
 -----------------------
 
-Restarting RUM alignments on a compute cluster  (e.g.  `--qsub`) __is the same__ as restarting local runs:
+Restarting RUM alignments on a compute cluster (e.g.  `--qsub`)is the
+same as restarting local runs:
 
 ```sh
 rum_runner resume -o sample01

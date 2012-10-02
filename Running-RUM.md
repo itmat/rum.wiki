@@ -64,17 +64,6 @@ The `--name Lane1` argument is a name that you might want to change to
 be more descriptive, however it must be all letters, numbers, dashes,
 underscores, periods, nothing else.
 
-You may also want to add the following options:
-
-#### --limit-bowtie-nu
-
-Limits the number of ambiguous mappers in the Bowtie run to a maximum
-of 100.  If you have short reads and a large genome, or a very
-repetitive genome, this might be necessary to keep the bowtie files
-from getting out of hand - 10Gb per lane is not abnormal but 100Gb
-might be. *(note: 45 bases is considered short for mouse, and 70 bases
-considered long; in between it's hard to say)*.
-
 ### Checking a job's status
 
 After you start a job, you can check on its status by running
