@@ -67,11 +67,21 @@ are used:
 * IH:i:N means the read aligns to N locations
 * HI:i:N is the N-th alignment for this read
 * XO:A:F means the forward and reverse reads do not overlap
-* XO:A:T means the forward and reverse reads do overlap, 
+* XO:A:T means the forward and reverse reads do overlap,
 
 Only the "N" is a variable in the above, the entry between colons is
 the "type": "i" means it's an "integer" and the "A" just means it's a
 printable character, in this case "T" for "true" or "F" for "false".
+
+Reads that did not align to a reference sequence will have an asterisk in
+the 3rd column. E.g.
+
+```
+seq.1a 77  * 0 0 * * 0 0 TATATAT  CCCFFFF
+```
+
+The full SAM specification can be found here at [http://samtools.sourceforge.net/SAM1.pdf]
+(http://samtools.sourceforge.net/SAM1.pdf)
 
 ### junctions_all.bed, junctions_all.rum, junctions_high-quality.bed
 
