@@ -73,15 +73,19 @@ Only the "N" is a variable in the above, the entry between colons is
 the "type": "i" means it's an "integer" and the "A" just means it's a
 printable character, in this case "T" for "true" or "F" for "false".
 
-Reads that did not align to a reference sequence will have an asterisk in
-the 3rd column. E.g.
-
-```
-seq.1a 77  * 0 0 * * 0 0 TATATAT  CCCFFFF
-```
-
 The full SAM specification can be found here at [http://samtools.sourceforge.net/SAM1.pdf]
 (http://samtools.sourceforge.net/SAM1.pdf)
+
+From the specification, it seems that the only reliable place to see whether a sequence is mapped or unmapped is to analyze the bitwise FLAG field. Specifically, if the <code> 0x4 segment unmapped </code> value is present, then the read is unmapped. With samtools:
+
+```bash
+# The following excludes unmapped reads
+samtools view -S -F 0x4 RUM.sam
+# The following prints out records for only the unmapped reads
+samtools view -S -f 0x4 RUM.sam
+```
+
+
 
 ### junctions_all.bed, junctions_all.rum, junctions_high-quality.bed
 
