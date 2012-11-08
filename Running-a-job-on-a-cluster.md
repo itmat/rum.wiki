@@ -91,11 +91,14 @@ running a command like this for each chunk:
 ```sh
 rum_runner resume      \
     --output sample123 \
+    --child            \
     --chunk $chunk
 ```
 
 where `$chunk` is an integer between 1 and the number of chunks you
 specified with the `--chunks` option in the "rum_runner init" command.
+
+The --child option is required, in order to tell RUM that this is a "child" process, and not the parent process which spawns the child processes.
 
 If you were running a job in 30 chunks, you would submit a command
 like the above for `$chunk` from 1 through 30. The method you actually
