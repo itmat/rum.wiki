@@ -261,7 +261,7 @@ scripts.Be careful to follow the specifications exactly.
 
 2.  A file (or files) of transcript models. Keep the name(s) of these
     files simple, like refseq.txt. A transcript model file has one row for
-    each transcript, with each row having five tab delimited columns:
+    each transcript, with each row having five tab delimited columns.
 
     **name**: The name of the transcript.Keep it relatively simple,
     use just alphanumeric, underscores, dashes and periods.Names don't
@@ -281,6 +281,13 @@ scripts.Be careful to follow the specifications exactly.
     **exonEnds** A comma delimited list (with no whitespace) of exon
     end locations in one based coordinates.The last character can be a
     comma, but not the first.
+
+    The file must have a header line that lists these fields, prefixed
+    with a "#" character. The header line should look like
+ 
+    ```
+    #name   chrom   strand  exonStarts      exonEnds
+    ```
 
     Note 1: It is not a typo that we want zero-based coordinates for
     the starts and one-based coordinates for the ends, we are just
