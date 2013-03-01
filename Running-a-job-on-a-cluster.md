@@ -137,3 +137,16 @@ will automatically distribute work on your cluster, you should be able
 to write another class that extends RUM::Platform::Cluster, and put
 the platform-specific code in there. Please see RUM::Platform::SGE as
 a model implementation.
+
+Troubleshooting
+---------------
+
+If while running the chunk jobs, you get errors like:
+
+    It seems like rum_runner may already be running in ...
+
+it may mean that you have forgotten to add the `--child` option to the
+`rum_runner resume --chunk ...` commands. The `--child` option is
+important because it tells the RUM process that it is not the
+top-level RUM process, and that it should automatically acquire a lock
+that will allow it to run in the specified directory.
