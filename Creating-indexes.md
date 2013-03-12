@@ -201,13 +201,13 @@ Download and gunzip the GTF file.
 Now make sure all the scripts and the two data files you just
 downloaded are in the same directory. Run the following:
 
-    perl create_indexes_from_ensembl.pl NAME_genome.txt <GTF>
+    perl create_indexes_from_ensembl.pl --name NAME GENOME GTF
 
-Where <GTF> is the name of the GTF file you downloaded, and NAME is the name you
-have chosen above.
+Where GTF is the name of the GTF file you downloaded, GENOME is
+the genome file, and NAME is the name you have chosen above.
 
 Note that you will need to supply the full path to the
-create_indexes_from_ucsc.pl script, which is available in the 'bin'
+create_indexes_from_ensembl.pl script, which is available in the 'bin'
 directory of the RUM distribution. This is a master script that runs a
 bunch of other scripts including bowtie-build. You will need a fair
 amount of RAM to do this, 10GB was sufficient for Human.
