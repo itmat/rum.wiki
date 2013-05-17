@@ -275,12 +275,12 @@ scripts.Be careful to follow the specifications exactly.
     **strand** The strand, + or -.
 
     **exonStarts** A comma delimited list (with no whitespace) of exon
-    start locations in zero based coordinates.The last character can
-    be a comma, but not the first.
+    start locations.
 
     **exonEnds** A comma delimited list (with no whitespace) of exon
-    end locations in one based coordinates.The last character can be a
-    comma, but not the first.
+    end locations. 
+
+    The exon locations must be specified as zero-based and half-open. For example, an exon that is three bases long and that starts at base 0 would have a start of "0" and an end of "3". For both the exonStarts and exonEnds fields, the last character may be a comma, but not the first.
 
     The file must have a header line that lists these fields, prefixed
     with a "#" character. The header line should look like
