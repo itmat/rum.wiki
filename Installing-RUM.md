@@ -52,7 +52,7 @@ Installing RUM
 --------------
 
 We recommend that you download the latest release from
-https://github.com/PGFI/rum/downloads. If you need the latest
+https://github.com/PGFI/rum/tags. If you need the latest
 development version, you can fork the repository from
 https://github.com/PGFI/rum.
 
