@@ -1,4 +1,4 @@
-
+# RUM : RNA Seq Unified Mapper
 
  <img style="float:right;" src="http://www.cbil.upenn.edu/RUM/RUMPC2_small2.gif" class="float: right"></img>
 
@@ -35,4 +35,3 @@ pointers:
 * [2.0.3](wiki/Release-Notes-2.0.3)
 * [2.0.2](wiki/Release-Notes-2.0.2)
 * [2.0.1](wiki/Release-Notes-2.0.1)
-
