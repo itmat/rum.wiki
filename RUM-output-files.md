@@ -18,9 +18,9 @@ This file gives the counts and normalized counts for all features
 'min' value is based on the unique mappers only, the 'max' value is
 based on all mappers. The value is the number of fragments mapping to
 that feature divided by the length of the feature, by the number of
-reads that aligned, and by 109 (the so-called the 'RPKM' value). So as
+reads that aligned, and by 109 (the so-called the 'FPKM' value). So as
 long as differential expression is reasonably well balanced between
-two samples, it should be meaningful to compare the RPKM values across
+two samples, it should be meaningful to compare the FPKM values across
 them, even if there are different numbers of reads for each
 sample. Normalized intensities between different features of the same
 sample are also comparable, even if they have different lengths.
